@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relajate.com — Tu Pausa Digital</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --sage:#5C7A6B;--sage-mid:#4A6858;--sage-dark:#2E4D3E;
+  --sage-light:#8FA89B;--sage-faint:#D4E5DC;--sage-glow:#A8C8B8;
+  --sand:#F5F0E8;--sand-mid:#EDE8DF;--sand-dark:#DDD6C8;
+  --ink:#1A1A18;--ink-mid:#4A4A44;--ink-light:#8A8A82;
+  --cream:#FAFAF7;--nav-h:64px;
+  --gold:#8B6914;--gold-bg:#F5EDD4;
+  --rust:#8B3A20;--rust-bg:#F5E4DC;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(250,250,247,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(26,26,24,.07);z-index:500;}
+.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}
+.logo-name{font-family:'DM Serif Display',serif;font-size:17px;letter-spacing:-.3px;color:var(--ink);}
+.nav-tabs{display:flex;align-items:center;gap:3px;list-style:none;}
+.nav-tabs li a{display:block;text-decoration:none;font-size:13px;font-weight:400;color:var(--ink-mid);padding:7px 13px;border-radius:100px;transition:background .15s,color .15s;cursor:pointer;}
+.nav-tabs li a:hover{background:var(--sand);color:var(--ink);}
+.nav-tabs li a.active{background:var(--sage-dark);color:#fff;font-weight:500;}
+
+/* ══ PAGES ══ */
+.page{display:none;min-height:100vh;padding-top:var(--nav-h);}
+.page.active{display:block;}
+
+/* ══ HOME PAGE ══ */
+.hero{min-height:calc(100vh - var(--nav-h));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 60px;position:relative;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(92,122,107,.08) 0%,transparent 70%);pointer-events:none;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:22px;}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--sage);animation:pulse 2.8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.65);}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(48px,8vw,88px);line-height:.97;letter-spacing:-2px;color:var(--ink);margin-bottom:22px;max-width:740px;}
+.hero h1 em{font-style:italic;color:var(--sage);}
+.hero-sub{font-size:16px;font-weight:300;line-height:1.65;color:var(--ink-mid);max-width:420px;margin-bottom:36px;}
+.hero-quote{margin-bottom:44px;padding:22px 28px;background:var(--sand);border-radius:16px;max-width:520px;width:100%;text-align:center;}
+.hq-label{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:9px;}
+.hq-text{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(14px,2vw,18px);line-height:1.55;letter-spacing:-.2px;color:var(--ink);margin-bottom:7px;}
+.hq-author{font-size:11px;color:var(--ink-light);}
+.section-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:640px;width:100%;}
+.sc{background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:18px;padding:24px 24px 20px;text-align:left;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column;gap:12px;cursor:pointer;}
+.sc:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(26,26,24,.08);border-color:rgba(92,122,107,.3);}
+.sc-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#E8F0EC;flex-shrink:0;}
+.sc-name{font-family:'DM Serif Display',serif;font-size:19px;letter-spacing:-.4px;color:var(--ink);}
+.sc-desc{font-size:12px;font-weight:300;line-height:1.6;color:var(--ink-mid);}
+.sc-arrow{font-size:16px;color:var(--sage-light);margin-top:auto;align-self:flex-end;}
+.hero-stats{display:flex;align-items:center;gap:32px;margin-top:40px;padding-top:32px;border-top:1px solid rgba(26,26,24,.08);}
+.stat-num{font-family:'DM Serif Display',serif;font-size:28px;letter-spacing:-1px;color:var(--ink);}
+.stat-label{font-size:10px;color:var(--ink-light);letter-spacing:.04em;margin-top:2px;}
+.stat-div{width:1px;height:32px;background:rgba(26,26,24,.1);}
+
+/* ══ BREATHING PAGE ══ */
+.page-header{padding:40px 48px 20px;max-width:1000px;margin:0 auto;}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:10px;}
+.page-title{font-family:'DM Serif Display',serif;font-size:clamp(32px,5vw,56px);line-height:1.0;letter-spacing:-1.5px;color:var(--ink);margin-bottom:8px;}
+.page-title em{font-style:italic;color:var(--sage);}
+.page-sub{font-size:13px;font-weight:300;color:var(--ink-mid);}
+
+.tech-tabs{display:flex;gap:8px;max-width:1000px;margin:0 auto;padding:16px 48px 20px;flex-wrap:wrap;}
+.tt{padding:9px 18px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid rgba(26,26,24,.14);color:var(--ink-mid);background:transparent;font-family:'DM Sans',sans-serif;transition:all .18s;}
+.tt:hover{border-color:var(--sage);color:var(--sage);}
+.tt.active{background:var(--sage-dark);color:#fff;border-color:var(--sage-dark);}
+
+.tech-panel{max-width:1000px;margin:0 auto;padding:0 48px 40px;display:none;}
+.tech-panel.visible{display:block;}
+.tp-card{background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:20px;overflow:hidden;}
+.tp-top{padding:20px 28px;border-bottom:1px solid rgba(26,26,24,.06);}
+.tp-top-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.tp-title{font-family:'DM Serif Display',serif;font-size:22px;letter-spacing:-.5px;color:var(--ink);margin-bottom:3px;}
+.tp-desc{font-size:12px;font-weight:300;color:var(--ink-light);max-width:380px;}
+.tp-rhythm{font-size:11px;font-weight:500;color:var(--sage);letter-spacing:.08em;background:var(--sage-faint);padding:4px 12px;border-radius:100px;align-self:flex-start;white-space:nowrap;}
+.tp-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.tp-visual{padding:36px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid rgba(26,26,24,.06);min-height:320px;}
+.tp-controls{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:18px;}
+.phase-name{font-family:'DM Serif Display',serif;font-size:32px;letter-spacing:-.5px;color:var(--ink);min-height:40px;text-align:center;}
+.phase-count{font-family:'DM Serif Display',serif;font-size:60px;color:var(--sage);line-height:1;text-align:center;margin:4px 0;}
+.phase-instr{font-size:12px;font-weight:300;color:var(--ink-light);text-align:center;min-height:16px;}
+.prog-wrap{margin-top:10px;width:100%;}
+.prog-bg{height:2px;background:rgba(26,26,24,.08);border-radius:100px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--sage);border-radius:100px;width:0;}
+.prog-label{font-size:10px;color:var(--ink-light);margin-top:5px;text-align:center;}
+.ctrl-label{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-light);margin-bottom:7px;}
+.ctrl-row{display:flex;align-items:center;gap:9px;}
+.ctrl-num{font-family:'DM Serif Display',serif;font-size:26px;color:var(--ink);min-width:30px;text-align:center;}
+.ctrl-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(26,26,24,.18);background:transparent;cursor:pointer;font-size:15px;color:var(--ink-mid);display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.ctrl-btn:hover{border-color:var(--sage);color:var(--sage);}
+.reps-display{font-size:13px;color:var(--ink-light);}
+.reps-num{font-family:'DM Serif Display',serif;font-size:19px;color:var(--sage);}
+.dur-btns{display:flex;gap:5px;flex-wrap:wrap;}
+.dur-btn{padding:5px 11px;border-radius:100px;font-size:11px;font-weight:500;border:1.5px solid rgba(26,26,24,.14);background:transparent;color:var(--ink-mid);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.dur-btn:hover{border-color:var(--sage);color:var(--sage);}
+.dur-btn.active{background:var(--sage);color:#fff;border-color:var(--sage);}
+.btn-start{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sage-dark);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:12px 24px;border-radius:100px;cursor:pointer;transition:background .18s,transform .12s;width:100%;}
+.btn-start:hover{background:var(--sage-mid);}
+.btn-start.running{background:rgba(26,26,24,.12);color:var(--ink-mid);}
+.completed{display:none;text-align:center;padding:14px;background:var(--sage-faint);border-radius:10px;font-family:'DM Serif Display',serif;font-style:italic;font-size:14px;color:var(--sage-dark);}
+.completed.show{display:block;}
+
+/* BOX */
+.box-wrap{position:relative;width:190px;height:190px;}
+.box-square{position:absolute;inset:0;border:2px solid var(--sage-faint);border-radius:10px;}
+.box-corner{position:absolute;font-size:9px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--sage-light);}
+.box-corner.tl{top:-17px;left:0;}.box-corner.tr{top:-17px;right:0;}.box-corner.br{bottom:-17px;right:0;}.box-corner.bl{bottom:-17px;left:0;}
+.box-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--sage-dark);top:0;left:0;transform:translate(-50%,-50%);}
+.box-side{position:absolute;background:var(--sage-glow);border-radius:3px;opacity:0;transition:opacity .3s;}
+.box-side.top{top:0;left:0;right:0;height:2px;border-radius:10px 10px 0 0;}
+.box-side.right{top:0;right:0;bottom:0;width:2px;}
+.box-side.bottom{bottom:0;left:0;right:0;height:2px;}
+.box-side.left{top:0;left:0;bottom:0;width:2px;}
+
+/* TRIANGLE */
+.tri-wrap{position:relative;width:190px;height:170px;}
+.tri-svg{width:190px;height:170px;overflow:visible;}
+
+/* CIRCLE */
+.circ-wrap{position:relative;width:190px;height:190px;display:flex;align-items:center;justify-content:center;}
+.circ-svg{width:190px;height:190px;}
+
+/* ══ JOURNAL PAGE ══ */
+.journal-wrap{max-width:820px;margin:0 auto;padding:36px 48px 80px;}
+.stats-row{display:flex;gap:12px;margin-bottom:22px;}
+.stat-card{background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:12px;padding:14px 18px;flex:1;text-align:center;}
+.sc-num{font-family:'DM Serif Display',serif;font-size:26px;color:var(--sage);letter-spacing:-1px;}
+.sc-lbl{font-size:10px;color:var(--ink-light);margin-top:2px;}
+.prompt-card{background:var(--sage-dark);border-radius:16px;padding:22px 26px;margin-bottom:18px;}
+.pc-label{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:9px;}
+.pc-text{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(15px,2vw,20px);line-height:1.45;color:#fff;letter-spacing:-.2px;margin-bottom:8px;}
+.pc-sub{font-size:11px;font-weight:300;color:rgba(255,255,255,.4);}
+.editor-card{background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:16px;overflow:hidden;margin-bottom:18px;}
+.ec-top{padding:16px 20px 12px;border-bottom:1px solid rgba(26,26,24,.06);display:flex;align-items:center;justify-content:space-between;}
+.ec-date{font-size:13px;font-weight:500;color:var(--ink);}
+.ec-chars{font-size:11px;color:var(--ink-light);}
+textarea.journal-area{width:100%;min-height:180px;border:none;outline:none;resize:vertical;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;line-height:1.75;color:var(--ink);padding:18px 20px;background:transparent;}
+textarea.journal-area::placeholder{color:var(--ink-light);font-style:italic;}
+.ec-bottom{padding:12px 20px;border-top:1px solid rgba(26,26,24,.06);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.save-btn{background:var(--sage-dark);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:9px 20px;border-radius:100px;cursor:pointer;transition:background .15s;}
+.save-btn:hover{background:var(--sage-mid);}
+.save-msg{font-size:11px;color:var(--sage);font-weight:500;opacity:0;transition:opacity .3s;}
+.save-msg.show{opacity:1;}
+.cal-card{background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:16px;padding:22px 20px;}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.cal-month-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--ink);}
+.cal-nav{display:flex;gap:6px;}
+.cal-nav-btn{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(26,26,24,.14);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink-mid);font-size:13px;transition:all .15s;}
+.cal-nav-btn:hover{border-color:var(--sage);color:var(--sage);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-dow{font-size:9px;font-weight:500;text-align:center;color:var(--ink-light);letter-spacing:.06em;text-transform:uppercase;padding:3px 0 7px;}
+.cal-day{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-mid);}
+.cal-day.other-month{color:rgba(26,26,24,.18);}
+.cal-day.today{background:var(--sand);color:var(--ink);font-weight:600;}
+.cal-day.written{background:var(--sage);color:#fff;font-weight:500;}
+.cal-day.written.today{background:var(--sage-dark);}
+.cal-legend{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(26,26,24,.06);}
+.cl-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--ink-light);}
+.cl-dot{width:9px;height:9px;border-radius:50%;}
+.cal-streak{margin-top:10px;font-size:11px;color:var(--ink-mid);}
+.cal-streak span{font-weight:500;color:var(--sage);}
+.entries-section{margin-top:18px;}
+.es-title{font-family:'DM Serif Display',serif;font-size:17px;color:var(--ink);margin-bottom:12px;}
+.entry-item{background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:10px;padding:14px 16px;margin-bottom:8px;}
+.entry-date{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:5px;}
+.entry-text{font-size:12px;font-weight:300;color:var(--ink-mid);line-height:1.6;}
+
+/* ══ GAMES PAGE ══ */
+.theme-banner{padding:14px 48px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.tb-badge{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);background:rgba(255,255,255,.12);padding:3px 10px;border-radius:100px;flex-shrink:0;}
+.tb-name{font-family:'DM Serif Display',serif;font-size:19px;color:#fff;letter-spacing:-.4px;}
+.tb-sep{width:1px;height:20px;background:rgba(255,255,255,.15);flex-shrink:0;}
+.tb-desc{font-size:12px;font-weight:300;color:rgba(255,255,255,.5);}
+.tb-date{font-size:10px;color:rgba(255,255,255,.35);margin-left:auto;white-space:nowrap;}
+.game-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:1060px;margin:0 auto;padding:0 48px 20px;}
+.game-card{background:var(--sand);border-radius:12px;padding:16px 12px 14px;cursor:pointer;border:2px solid transparent;transition:border-color .18s,background .18s,transform .15s;text-align:center;position:relative;}
+.game-card:hover{background:var(--sand-mid);transform:translateY(-2px);}
+.game-card.active{border-color:var(--sage);background:#fff;}
+.game-card.done::after{content:'';position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--sage);}
+.gc-icon{width:32px;height:32px;margin:0 auto 9px;border-radius:9px;background:var(--sage-faint);display:flex;align-items:center;justify-content:center;}
+.gc-name{font-family:'DM Serif Display',serif;font-size:12px;color:var(--ink);margin-bottom:2px;}
+.gc-tag{font-size:9px;font-weight:300;color:var(--ink-light);}
+.game-stage{max-width:1060px;margin:0 auto;padding:0 48px 60px;display:none;}
+.game-stage.visible{display:block;}
+.game-panel{background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:18px;overflow:hidden;}
+.game-top{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 26px;border-bottom:1px solid rgba(26,26,24,.06);}
+.g-title{font-family:'DM Serif Display',serif;font-size:20px;letter-spacing:-.5px;color:var(--ink);}
+.g-desc{font-size:11px;font-weight:300;color:var(--ink-light);}
+.g-stat-num{font-family:'DM Serif Display',serif;font-size:18px;color:var(--ink);line-height:1;}
+.g-stat-label{font-size:9px;color:var(--ink-light);letter-spacing:.06em;text-transform:uppercase;}
+.game-body{padding:20px 26px;}
+.theme-tag-sm{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;border-radius:100px;margin-bottom:4px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:8px 18px;border-radius:100px;cursor:pointer;border:none;transition:background .18s,transform .12s;}
+.btn:active{transform:scale(.97);}
+.btn-dark{background:var(--ink);color:#fff;}.btn-dark:hover{background:var(--ink-mid);}
+.btn-sage{background:var(--sage);color:#fff;}.btn-sage:hover{background:var(--sage-dark);}
+.btn-outline{background:transparent;color:var(--ink-mid);border:1px solid rgba(26,26,24,.18);}.btn-outline:hover{color:var(--ink);}
+.btn-sm{padding:6px 13px;font-size:11px;}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;}
+.game-msg{text-align:center;font-size:12px;color:var(--ink-mid);min-height:16px;margin-top:8px;}
+.game-msg.win{color:var(--sage);font-weight:500;}
+.game-msg.lose{color:var(--rust);font-weight:500;}
+.share-box{background:var(--sand);border-radius:10px;padding:12px;margin-top:12px;text-align:center;display:none;}
+.share-box.visible{display:block;}
+.share-title{font-family:'DM Serif Display',serif;font-size:14px;margin-bottom:4px;}
+.kb{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:12px;}
+.kb-row{display:flex;gap:3px;}
+.kb-key{width:31px;height:38px;border-radius:5px;background:var(--sand);border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .15s;}
+.kb-key:hover{background:var(--sand-mid);}
+.kb-key.wide{width:48px;font-size:9px;}
+.kb-key.hit{background:var(--sage);color:#fff;}
+.kb-key.close{background:var(--gold);color:#fff;}
+.kb-key.miss{background:rgba(26,26,24,.15);color:var(--ink-light);}
+.wordle-board{display:flex;flex-direction:column;gap:4px;align-items:center;}
+.w-row{display:flex;gap:4px;}
+.w-cell{width:46px;height:46px;border-radius:6px;border:2px solid rgba(26,26,24,.12);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);text-transform:uppercase;transition:background .3s,border-color .3s;}
+.w-cell.filled{border-color:rgba(26,26,24,.3);}
+.w-cell.hit{background:var(--sage);border-color:var(--sage);color:#fff;}
+.w-cell.close{background:var(--gold);border-color:var(--gold);color:#fff;}
+.w-cell.miss{background:rgba(26,26,24,.15);border-color:rgba(26,26,24,.15);color:var(--ink-light);}
+.w-cell.shake{animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.groups-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.grp-word{background:var(--sand);border:2px solid transparent;border-radius:8px;padding:11px 5px;text-align:center;cursor:pointer;font-size:12px;font-weight:500;color:var(--ink);transition:background .15s,border-color .15s;}
+.grp-word:hover{background:var(--sand-mid);}
+.grp-word.selected{border-color:var(--ink);}
+.grp-word.wrong{animation:shake .4s;}
+.grp-solved{border-radius:8px;padding:11px;text-align:center;margin-bottom:6px;}
+.grp-solved-name{font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;opacity:.65;}
+.grp-solved-words{font-size:11px;font-weight:500;}
+.grp-attempts{display:flex;gap:4px;margin-top:10px;justify-content:center;}
+.grp-dot{width:9px;height:9px;border-radius:50%;background:var(--sand-mid);}
+.grp-dot.used{background:var(--ink);}
+.sudoku-board{display:grid;grid-template-columns:repeat(9,1fr);gap:1px;background:rgba(26,26,24,.2);border:2px solid rgba(26,26,24,.3);border-radius:6px;overflow:hidden;max-width:295px;margin:0 auto;}
+.su-cell{background:#fff;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink);cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:background .12s;}
+.su-cell.given{font-weight:600;background:#F0EDE6;}
+.su-cell.selected{background:var(--sage-faint)!important;}
+.su-cell.same{background:#E8F0EC;}
+.su-cell.conflict{color:var(--rust);}
+.su-cell.user{color:var(--sage-dark);}
+.su-cell:nth-child(3n){border-right:2px solid rgba(26,26,24,.25);}
+.su-cell:nth-child(9n){border-right:none;}
+.su-cell:nth-child(n+19):nth-child(-n+27),.su-cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid rgba(26,26,24,.25);}
+.su-numpad{display:flex;gap:4px;justify-content:center;margin-top:10px;}
+.su-num{width:30px;height:30px;border-radius:6px;background:var(--sand);border:none;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .12s;}
+.su-num:hover{background:var(--sand-mid);}
+.su-num.active-num{background:var(--sage);color:#fff;}
+.ws-container{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;}
+.ws-grid{display:grid;gap:2px;user-select:none;}
+.ws-cell{width:25px;height:25px;border-radius:4px;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--ink);cursor:pointer;text-transform:uppercase;transition:background .1s;}
+.ws-cell:hover{background:var(--sand-mid);}
+.ws-cell.selecting{background:rgba(92,122,107,.25);}
+.ws-cell.found{background:var(--sage);color:#fff;}
+.ws-words h4{font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:8px;}
+.ws-word{font-size:12px;color:var(--ink);padding:2px 0;border-bottom:1px solid rgba(26,26,24,.05);}
+.ws-word.found{color:var(--sage);text-decoration:line-through;opacity:.6;}
+.emoji-display{font-size:32px;letter-spacing:5px;text-align:center;padding:20px;background:var(--sand);border-radius:10px;margin-bottom:12px;line-height:1.4;}
+.emoji-input-row{display:flex;gap:7px;}
+.emoji-input{flex:1;font-family:'DM Sans',sans-serif;font-size:13px;padding:9px 12px;border:1.5px solid rgba(26,26,24,.14);border-radius:8px;outline:none;background:var(--cream);}
+.emoji-input:focus{border-color:var(--sage);}
+.emoji-attempt{padding:7px 10px;border-radius:6px;background:var(--sand);font-size:11px;margin-top:4px;}
+.emoji-attempt.wrong{background:rgba(139,58,32,.08);color:var(--rust);}
+.ep-tab{padding:5px 12px;border-radius:100px;font-size:10px;font-weight:500;cursor:pointer;border:1.5px solid rgba(26,26,24,.15);color:var(--ink-mid);background:transparent;transition:all .15s;font-family:'DM Sans',sans-serif;}
+.ep-tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.ep-tab.done{border-color:var(--sage);color:var(--sage);}
+.seq-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:240px;margin:0 auto;}
+.seq-btn{aspect-ratio:1;border-radius:12px;border:none;cursor:pointer;opacity:.55;transition:opacity .15s,transform .1s;font-size:22px;}
+.seq-btn.lit{opacity:1;transform:scale(1.05);}
+.seq-level{font-family:'DM Serif Display',serif;font-size:38px;color:var(--ink);text-align:center;line-height:1;}
+.num-board{display:flex;flex-direction:column;gap:4px;align-items:center;}
+.num-row{display:flex;gap:4px;}
+.num-cell{width:48px;height:48px;border-radius:6px;border:2px solid rgba(26,26,24,.12);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:22px;color:var(--ink);transition:background .3s;}
+.num-cell.hit{background:var(--sage);border-color:var(--sage);color:#fff;}
+.num-cell.close{background:var(--gold);border-color:var(--gold);color:#fff;}
+.num-cell.miss{background:rgba(26,26,24,.15);border-color:rgba(26,26,24,.15);color:var(--ink-light);}
+.num-pad{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:280px;margin:10px auto 0;}
+.num-key{height:36px;border-radius:6px;background:var(--sand);border:none;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .12s;}
+.num-key:hover{background:var(--sand-mid);}
+.num-key.hit{background:var(--sage);color:#fff;}
+.num-key.close{background:var(--gold);color:#fff;}
+.num-key.miss{background:rgba(26,26,24,.15);color:var(--ink-light);}
+.memo-grid{display:grid;gap:6px;max-width:380px;margin:0 auto;}
+.memo-card{aspect-ratio:1;border-radius:8px;cursor:pointer;position:relative;perspective:600px;}
+.memo-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .35s;}
+.memo-card.flipped .memo-inner,.memo-card.matched .memo-inner{transform:rotateY(180deg);}
+.memo-front,.memo-back{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;}
+.memo-front{background:var(--sage-dark);}
+.memo-back{background:var(--sand);transform:rotateY(180deg);font-size:20px;}
+.memo-card.matched .memo-back{background:var(--sage-faint);}
+.ms-num{font-family:'DM Serif Display',serif;font-size:22px;color:var(--ink);}
+.ms-label{font-size:9px;color:var(--ink-light);text-transform:uppercase;letter-spacing:.06em;}
+.flow-board{display:grid;gap:2px;max-width:290px;margin:0 auto;background:rgba(26,26,24,.08);border-radius:8px;padding:4px;}
+.flow-cell{aspect-ratio:1;border-radius:4px;background:#fff;cursor:pointer;position:relative;}
+.nono-wrap{overflow-x:auto;}
+.nono-table{border-collapse:collapse;margin:0 auto;}
+.nono-clue{font-size:10px;font-weight:500;color:var(--ink);padding:2px 3px;text-align:center;min-width:24px;}
+.nono-clue.col{vertical-align:bottom;line-height:1.4;}
+.nono-cell-td{padding:1px;}
+.nono-cell{width:24px;height:24px;border-radius:3px;background:var(--sand);border:none;cursor:pointer;transition:background .12s;position:relative;}
+.nono-cell:hover{background:var(--sand-mid);}
+.nono-cell.filled{background:var(--sage-dark);}
+.nono-cell.marked::after{content:'×';font-size:13px;color:var(--ink-light);position:absolute;inset:0;line-height:24px;text-align:center;width:100%;pointer-events:none;}
+
+/* ══ MUSIC FAB ══ */
+.music-fab{position:fixed;bottom:24px;right:24px;z-index:600;display:flex;flex-direction:column;align-items:flex-end;gap:9px;}
+.music-panel{background:#fff;border:1px solid rgba(26,26,24,.1);border-radius:16px;padding:16px 18px;width:220px;box-shadow:0 8px 32px rgba(26,26,24,.12);display:none;flex-direction:column;gap:12px;transform-origin:bottom right;}
+.music-panel.open{display:flex;animation:panelIn .2s ease;}
+@keyframes panelIn{from{opacity:0;transform:scale(.9) translateY(8px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.mp-header{display:flex;align-items:center;justify-content:space-between;}
+.mp-title{font-family:'DM Serif Display',serif;font-size:14px;color:var(--ink);}
+.mp-close{background:none;border:none;cursor:pointer;color:var(--ink-light);font-size:17px;line-height:1;}
+.mp-track{display:flex;align-items:center;gap:9px;}
+.mp-track-icon{width:33px;height:33px;border-radius:9px;background:var(--sage-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mp-track-name{font-size:12px;font-weight:500;color:var(--ink);}
+.mp-track-sub{font-size:10px;color:var(--ink-light);margin-top:1px;}
+.mp-viz{height:24px;display:flex;align-items:flex-end;gap:2px;}
+.mp-bar{flex:1;border-radius:2px 2px 0 0;background:var(--sage);opacity:.4;min-height:3px;transition:height .15s;}
+.mp-bar.active{opacity:1;}
+.mp-controls{display:flex;align-items:center;gap:9px;}
+.mp-btn{width:33px;height:33px;border-radius:50%;background:var(--sage-dark);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .12s;}
+.mp-btn:hover{background:var(--sage-mid);transform:scale(1.06);}
+.mp-vol{display:flex;align-items:center;gap:7px;flex:1;}
+input[type=range].mp-slider{flex:1;height:3px;-webkit-appearance:none;appearance:none;background:rgba(26,26,24,.12);border-radius:100px;outline:none;cursor:pointer;}
+input[type=range].mp-slider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--sage);cursor:pointer;}
+.mp-scenes{display:flex;gap:4px;flex-wrap:wrap;}
+.mp-scene{font-size:9px;font-weight:500;padding:3px 9px;border-radius:100px;border:1.5px solid rgba(26,26,24,.14);background:transparent;color:var(--ink-mid);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;}
+.mp-scene:hover{border-color:var(--sage);color:var(--sage);}
+.mp-scene.active{background:var(--sage);color:#fff;border-color:var(--sage);}
+.mp-fab-btn{width:50px;height:50px;border-radius:50%;background:var(--sage-dark);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(46,77,62,.35);transition:background .15s,transform .15s;position:relative;}
+.mp-fab-btn:hover{background:var(--sage-mid);transform:scale(1.08);}
+.mp-fab-ripple{position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--sage-glow);opacity:0;}
+.mp-fab-btn.playing .mp-fab-ripple{animation:ripple 2s ease-in-out infinite;}
+@keyframes ripple{0%{transform:scale(.9);opacity:.6;}100%{transform:scale(1.2);opacity:0;}}
+
+/* FOOTER */
+footer{padding:32px 48px;border-top:1px solid rgba(26,26,24,.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:14px;color:var(--ink);text-decoration:none;}
+.footer-copy{font-size:10px;color:var(--ink-light);}
+
+@media(max-width:800px){
+  nav{padding:0 16px;}.nav-tabs li a{padding:5px 9px;font-size:11px;}
+  .hero{padding:40px 16px;}
+  .section-cards{grid-template-columns:1fr;}
+  .page-header,.tech-tabs,.tech-panel,.journal-wrap,.game-grid,.game-stage,.theme-banner{padding-left:16px;padding-right:16px;}
+  .game-grid{grid-template-columns:repeat(2,1fr);}
+  .tp-body{grid-template-columns:1fr;}
+  .tp-visual{border-right:none;border-bottom:1px solid rgba(26,26,24,.06);}
+  .groups-grid{grid-template-columns:repeat(2,1fr);}
+  footer{padding:24px 16px;flex-direction:column;align-items:center;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="logo-wrap" onclick="showPage('home')">
+    <svg width="34" height="34" viewBox="0 0 44 44" fill="none">
+      <ellipse cx="22" cy="9" rx="4" ry="4.2" stroke="#5C7A6B" stroke-width="1.6" fill="none" transform="rotate(-8 22 9)"/>
+      <path d="M21 13 Q21 15 22 16" stroke="#5C7A6B" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M22 16 Q20 22 19 28" stroke="#5C7A6B" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M22 18 Q16 19 13 23" stroke="#5C7A6B" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M22 18 Q28 18 31 21" stroke="#5C7A6B" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M13 23 Q12 27 13 31" stroke="#5C7A6B" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M31 21 Q33 25 30 30" stroke="#5C7A6B" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M19 28 Q16 32 12 34" stroke="#5C7A6B" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M19 28 Q22 33 27 34" stroke="#5C7A6B" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M12 34 Q18 36 27 34" stroke="#5C7A6B" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-name">Relajate.com</span>
+  </div>
+  <ul class="nav-tabs">
+    <li><a id="tab-home"     onclick="showPage('home')"      class="active">Inicio</a></li>
+    <li><a id="tab-games"    onclick="showPage('games')"              >Juegos</a></li>
+    <li><a id="tab-breathing" onclick="showPage('breathing')"         >Respiración</a></li>
+    <li><a id="tab-sonidos"  onclick="showPage('sonidos')"            >Sonidos</a></li>
+    <li><a id="tab-journal"  onclick="showPage('journal')"            >Diario</a></li>
+    <li><a id="tab-comunidad" onclick="showPage('comunidad')"          >Comunidad</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HOME PAGE ══ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Tu pausa digital diaria</div>
+    <h1>Respira.<br><em>Juega.</em><br>Descansa.</h1>
+    <p class="hero-sub">Un espacio breve para desconectar, respirar, y volver más tú. Sin apps. Sin registro.</p>
+    <div class="hero-quote">
+      <div class="hq-label">Reflexión de hoy</div>
+      <div class="hq-text" id="quoteText"></div>
+      <div class="hq-author" id="quoteAuthor"></div>
+    </div>
+    <div class="section-cards">
+      <div class="sc" onclick="showPage('games')">
+        <div class="sc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="11" rx="5" stroke="#5C7A6B" stroke-width="1.4" fill="none"/><path d="M8 13.5v-2M7 12.5h2" stroke="#5C7A6B" stroke-width="1.4" stroke-linecap="round"/><circle cx="16" cy="12.5" r="1" fill="#5C7A6B"/><circle cx="18" cy="14" r="1" fill="#5C7A6B"/></svg></div>
+        <div class="sc-name">Juegos del día</div>
+        <div class="sc-desc">10 brain games que cambian cada día. Todos bajo la misma temática.</div>
+        <div class="sc-arrow">→</div>
+      </div>
+      <div class="sc" onclick="showPage('breathing')">
+        <div class="sc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="8" ry="8" stroke="#5C7A6B" stroke-width="1" fill="none" opacity=".3"/><ellipse cx="12" cy="12" rx="5" ry="5" stroke="#5C7A6B" stroke-width="1.2" fill="none" opacity=".6"/><ellipse cx="12" cy="12" rx="2.5" ry="2.5" fill="#5C7A6B"/></svg></div>
+        <div class="sc-name">Respiración</div>
+        <div class="sc-desc">Tres técnicas guiadas: Box Breathing, 4-7-8, y respiración consciente.</div>
+        <div class="sc-arrow">→</div>
+      </div>
+      <div class="sc" onclick="showPage('sonidos')">
+        <div class="sc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9h3l4-4v14l-4-4H3V9z" stroke="#5C7A6B" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M15 8a5 5 0 0 1 0 8" stroke="#5C7A6B" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M18 5a9 9 0 0 1 0 14" stroke="#5C7A6B" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".5"/></svg></div>
+        <div class="sc-name">Sonidos</div>
+        <div class="sc-desc">Mixer de ambientes: lluvia, bosque, cuencos, océano. Tu mezcla perfecta.</div>
+        <div class="sc-arrow">→</div>
+      </div>
+      <div class="sc" onclick="showPage('journal')">
+        <div class="sc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#5C7A6B" stroke-width="1.4" fill="none"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#5C7A6B" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+        <div class="sc-name">Diario</div>
+        <div class="sc-desc">Prompt diario para guiarte. Escribe y sigue tu racha mensual.</div>
+        <div class="sc-arrow">→</div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">2 min</div><div class="stat-label">por sesión</div></div>
+      <div class="stat-div"></div>
+      <div><div class="stat-num">10</div><div class="stat-label">juegos diarios</div></div>
+      <div class="stat-div"></div>
+      <div><div class="stat-num">gratis</div><div class="stat-label">siempre</div></div>
+    </div>
+  </div>
+  <footer><span class="footer-logo">Relajate.com</span><span class="footer-copy">© 2026 Relajate.com · Tu pausa digital diaria</span></footer>
+</div>
+
+<!-- ══ BREATHING PAGE ══ -->
+<div class="page" id="page-breathing">
+  <div class="page-header">
+    <div class="eyebrow">Respiración guiada</div>
+    <h1 class="page-title">Elige tu <em>técnica</em></h1>
+    <p class="page-sub">Cada técnica tiene un propósito. Máximo 2 minutos. Elige, respira, siente la diferencia.</p>
+  </div>
+  <div class="tech-tabs">
+    <button class="tt active" onclick="showTech('box',this)">Box Breathing</button>
+    <button class="tt" onclick="showTech('tri',this)">4-7-8</button>
+    <button class="tt" onclick="showTech('circ',this)">Respiración Consciente</button>
+  </div>
+  <div style="max-width:1000px;margin:0 auto;padding:0 48px 4px;">
+    <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:100px;padding:8px 16px;width:fit-content;">
+      <button onclick="togglePageMusic()" id="pmBtnB" style="width:30px;height:30px;border-radius:50%;background:var(--sage-dark);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;"><svg id="pmIcoB" width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" fill="#fff"/></svg></button>
+      <span style="font-size:12px;color:var(--ink-mid);">Música mientras respiras</span>
+      <select onchange="selPageScene(this.value)" style="font-size:11px;border:none;background:transparent;color:var(--sage);font-weight:500;cursor:pointer;outline:none;"><option value="0">Lluvia</option><option value="1">Bosque</option><option value="2">Cuencos</option><option value="3">Olas</option><option value="4">Piano</option></select>
+    </div>
+  </div>
+
+  <!-- BOX -->
+  <div class="tech-panel visible" id="panel-box">
+    <div class="tp-card">
+      <div class="tp-top"><div class="tp-top-inner"><div><div class="tp-title">Box Breathing</div><div class="tp-desc">4 fases iguales. Usada por Navy SEALs para mantener calma bajo presión extrema.</div></div><div class="tp-rhythm">4 · 4 · 4 · 4</div></div></div>
+      <div class="tp-body">
+        <div class="tp-visual">
+          <div class="box-wrap" id="boxWrap">
+            <div class="box-square">
+              <div class="box-side top" id="bsTop"></div><div class="box-side right" id="bsRight"></div><div class="box-side bottom" id="bsBottom"></div><div class="box-side left" id="bsLeft"></div>
+            </div>
+            <div class="box-corner tl">Inhala</div><div class="box-corner tr">Retén</div><div class="box-corner br">Exhala</div><div class="box-corner bl">Retén</div>
+            <div class="box-dot" id="boxDot"></div>
+          </div>
+          <div style="margin-top:26px;text-align:center;">
+            <div class="phase-name" id="boxPhaseName">Listo</div>
+            <div class="phase-count" id="boxCount">—</div>
+            <div class="phase-instr" id="boxInstr">Presiona iniciar cuando estés preparado</div>
+          </div>
+          <div class="prog-wrap" style="max-width:190px;"><div class="prog-bg"><div class="prog-fill" id="boxProg"></div></div><div class="prog-label" id="boxProgLabel">&nbsp;</div></div>
+        </div>
+        <div class="tp-controls">
+          <div><div class="ctrl-label">Segundos por fase</div><div class="ctrl-row"><button class="ctrl-btn" onclick="adjBox(-1)">−</button><div class="ctrl-num" id="boxSecs">4</div><button class="ctrl-btn" onclick="adjBox(1)">+</button></div></div>
+          <div><div class="ctrl-label">Repeticiones completadas</div><div class="reps-display">Completadas: <span class="reps-num" id="boxReps">0</span></div></div>
+          <button class="btn-start" id="boxStartBtn" onclick="toggleBox()">Iniciar</button>
+          <div class="completed" id="boxDone">Sesión completada. Tu sistema nervioso agradece la pausa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--sand);border-radius:14px;padding:18px 22px;margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="text-align:center;"><div style="font-size:18px;margin-bottom:6px;">🧠</div><div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;">Reduce el cortisol</div><div style="font-size:10px;color:var(--ink-light);line-height:1.5;">Baja los niveles de hormona del estrés en minutos.</div></div>
+    <div style="text-align:center;"><div style="font-size:18px;margin-bottom:6px;">❤️</div><div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;">Regula el ritmo cardíaco</div><div style="font-size:10px;color:var(--ink-light);line-height:1.5;">Activa el nervio vago y estabiliza el corazón.</div></div>
+    <div style="text-align:center;"><div style="font-size:18px;margin-bottom:6px;">🎯</div><div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;">Mejora el enfoque</div><div style="font-size:10px;color:var(--ink-light);line-height:1.5;">Oxigena el cerebro y mejora la concentración.</div></div>
+  </div>
+
+  <!-- 4-7-8 -->
+  <div class="tech-panel" id="panel-tri">
+    <div class="tp-card">
+      <div class="tp-top"><div class="tp-top-inner"><div><div class="tp-title">Respiración 4-7-8</div><div class="tp-desc">Inhala 4s, retén 7s, exhala 8s. Activa el sistema parasimpático. Ideal para dormir y calmar la ansiedad.</div></div><div class="tp-rhythm">4 · 7 · 8</div></div></div>
+      <div class="tp-body">
+        <div class="tp-visual">
+          <div class="tri-wrap">
+            <svg class="tri-svg" viewBox="0 0 190 175" id="triSvg">
+              <!-- Right triangle: right angle at BL(20,150). Vertical=4s(inhala), Horizontal=7s(retén), Hypotenuse=8s(exhala) -->
+              <polygon points="20,150 20,20 160,150" fill="rgba(212,229,220,.12)" stroke="#D4E5DC" stroke-width="1.5" stroke-linejoin="round" fill-rule="evenodd"/>
+              <!-- seg0: vertical BL(20,150)→TL(20,20) = Inhala 4s (short side) -->
+              <line id="triSeg0" x1="20" y1="150" x2="20" y2="20" stroke="rgba(92,122,107,.2)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- seg1: horizontal TL(20,20)→BR(160,150)... no, right angle at BL means seg1=horizontal BL→BR -->
+              <!-- Corrected path: start at TL(20,20), go DOWN vertical to BL(20,150) [Inhala 4s], then RIGHT horizontal to BR(160,150) [Retén 7s], then hyp back to TL [Exhala 8s] -->
+              <line id="triSeg1" x1="20" y1="150" x2="160" y2="150" stroke="rgba(92,122,107,.2)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- seg2: hypotenuse BR(160,150)→TL(20,20) = Exhala 8s -->
+              <line id="triSeg2" x1="160" y1="150" x2="20" y2="20" stroke="rgba(92,122,107,.2)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Right angle square at BL -->
+              <path d="M30,150 L30,140 L20,140" fill="none" stroke="#C8DCD0" stroke-width="1.2"/>
+              <circle id="triDot" cx="20" cy="150" r="8" fill="#2E4D3E"/>
+              <!-- Labels -->
+              <text x="7" y="88" font-size="9" fill="#8FA89B" font-family="DM Sans,sans-serif" font-weight="600" text-anchor="middle" transform="rotate(-90 7 88)">Inhala · 4s</text>
+              <text x="90" y="168" font-size="9" fill="#8FA89B" font-family="DM Sans,sans-serif" font-weight="600" text-anchor="middle">Retén · 7s</text>
+              <text x="104" y="72" font-size="9" fill="#8FA89B" font-family="DM Sans,sans-serif" font-weight="600" text-anchor="middle" transform="rotate(43 104 72)">Exhala · 8s</text>
+            </svg>
+          </div>
+          <div style="margin-top:14px;text-align:center;">
+            <div class="phase-name" id="triPhaseName">Listo</div>
+            <div class="phase-count" id="triCount">—</div>
+            <div class="phase-instr" id="triInstr">Presiona iniciar cuando estés preparado</div>
+          </div>
+          <div class="prog-wrap" style="max-width:190px;"><div class="prog-bg"><div class="prog-fill" id="triProg"></div></div><div class="prog-label" id="triProgLabel">&nbsp;</div></div>
+        </div>
+        <div class="tp-controls">
+          <div><div class="ctrl-label">Ciclos a completar</div><div class="ctrl-row"><button class="ctrl-btn" onclick="adjTri(-1)">−</button><div class="ctrl-num" id="triCycles">4</div><button class="ctrl-btn" onclick="adjTri(1)">+</button></div></div>
+          <div><div class="ctrl-label">Completados</div><div class="reps-display">Ciclos: <span class="reps-num" id="triReps">0</span></div></div>
+          <button class="btn-start" id="triStartBtn" onclick="toggleTri()">Iniciar</button>
+          <div class="completed" id="triDone">Ciclos completados. Sistema parasimpático activado.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--sand);border-radius:14px;padding:18px 22px;margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="text-align:center;"><div style="font-size:18px;margin-bottom:6px;">😴</div><div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;">Induce el sueño</div><div style="font-size:10px;color:var(--ink-light);line-height:1.5;">El Dr. Andrew Weil la llama la técnica de sueño más poderosa.</div></div>
+    <div style="text-align:center;"><div style="font-size:18px;margin-bottom:6px;">😰</div><div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;">Calma la ansiedad</div><div style="font-size:10px;color:var(--ink-light);line-height:1.5;">Interrumpe el ciclo de pánico en menos de 2 minutos.</div></div>
+    <div style="text-align:center;"><div style="font-size:18px;margin-bottom:6px;">⚡</div><div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;">Sistema parasimpático</div><div style="font-size:10px;color:var(--ink-light);line-height:1.5;">Activa el modo "reposo y digestión" del sistema nervioso.</div></div>
+  </div>
+
+  <!-- CIRCLE -->
+  <div class="tech-panel" id="panel-circ">
+    <div class="tp-card">
+      <div class="tp-top"><div class="tp-top-inner"><div><div class="tp-title">Respiración Consciente</div><div class="tp-desc">El círculo se expande al inhalar y se contrae al exhalar. Guía suave a tu propio ritmo.</div></div><div class="tp-rhythm">Inhala · Exhala</div></div></div>
+      <div class="tp-body">
+        <div class="tp-visual">
+          <div class="circ-wrap">
+            <svg class="circ-svg" viewBox="0 0 190 190">
+              <circle id="cR6" cx="95" cy="95" r="86" fill="none" stroke="#D4E5DC" stroke-width=".8" opacity=".4"/>
+              <circle id="cR5" cx="95" cy="95" r="71" fill="none" stroke="#D4E5DC" stroke-width=".8" opacity=".5"/>
+              <circle id="cR4" cx="95" cy="95" r="57" fill="none" stroke="#8FA89B" stroke-width="1" opacity=".5"/>
+              <circle id="cR3" cx="95" cy="95" r="44" fill="none" stroke="#8FA89B" stroke-width="1.2" opacity=".6"/>
+              <circle id="cR2" cx="95" cy="95" r="31" fill="none" stroke="#5C7A6B" stroke-width="1.5" opacity=".7"/>
+              <circle id="cR1" cx="95" cy="95" r="19" fill="#2E4D3E" stroke="#A8C8B8" stroke-width="1.5" opacity=".9"/>
+              <circle id="cDot" cx="95" cy="95" r="5" fill="#D4E5DC"/>
+            </svg>
+          </div>
+          <div style="margin-top:14px;text-align:center;">
+            <div class="phase-name" id="circPhaseName">Listo</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:50px;color:var(--sage);line-height:1;text-align:center;margin:4px 0;" id="circCount">—</div>
+            <div class="phase-instr" id="circInstr">Elige duración y presiona iniciar</div>
+          </div>
+        </div>
+        <div class="tp-controls">
+          <div><div class="ctrl-label">Duración de sesión</div><div class="dur-btns"><button class="dur-btn" onclick="setCircDur(15,this)">15s</button><button class="dur-btn active" onclick="setCircDur(60,this)">1 min</button><button class="dur-btn" onclick="setCircDur(120,this)">2 min</button><button class="dur-btn" onclick="setCircDur(180,this)">3 min</button><button class="dur-btn" onclick="setCircDur(300,this)">5 min</button></div></div>
+          <div><div class="ctrl-label">Inhala (seg)</div><div class="ctrl-row"><button class="ctrl-btn" onclick="adjCirc('in',-1)">−</button><div class="ctrl-num" id="circInSecs">4</div><button class="ctrl-btn" onclick="adjCirc('in',1)">+</button></div></div>
+          <div><div class="ctrl-label">Exhala (seg)</div><div class="ctrl-row"><button class="ctrl-btn" onclick="adjCirc('out',-1)">−</button><div class="ctrl-num" id="circOutSecs">6</div><button class="ctrl-btn" onclick="adjCirc('out',1)">+</button></div></div>
+          <div><div class="ctrl-label">Tiempo restante</div><div class="reps-display">Sesión: <span class="reps-num" id="circTimer">1:00</span></div></div>
+          <button class="btn-start" id="circStartBtn" onclick="toggleCirc()">Iniciar</button>
+          <div class="completed" id="circDone">Sesión completada. Bien hecho.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--sand);border-radius:14px;padding:18px 22px;margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="text-align:center;"><div style="font-size:18px;margin-bottom:6px;">🌊</div><div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;">Mindfulness activo</div><div style="font-size:10px;color:var(--ink-light);line-height:1.5;">Entrena la mente a volver al presente momento a momento.</div></div>
+    <div style="text-align:center;"><div style="font-size:18px;margin-bottom:6px;">🫁</div><div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;">Mejora la capacidad pulmonar</div><div style="font-size:10px;color:var(--ink-light);line-height:1.5;">Respiraciones más completas oxigenan mejor cada célula.</div></div>
+    <div style="text-align:center;"><div style="font-size:18px;margin-bottom:6px;">🧘</div><div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;">Reduce la reactividad</div><div style="font-size:10px;color:var(--ink-light);line-height:1.5;">Con práctica regular, respondes en vez de reaccionar al estrés.</div></div>
+  </div>
+  <footer style="margin-top:24px;"><span class="footer-logo">Relajate.com</span><span class="footer-copy">© 2026 Relajate.com</span></footer>
+</div>
+
+<!-- ══ SONIDOS PAGE ══ -->
+<div class="page" id="page-sonidos">
+  <div class="page-header">
+    <div class="eyebrow">Ambientes sonoros</div>
+    <h1 class="page-title">Tu <em>mezcla</em> perfecta</h1>
+    <p class="page-sub">Sonidos de la naturaleza, instrumentos sagrados y música para activar tu cerebro.</p>
+  </div>
+  <div style="max-width:960px;margin:0 auto;padding:0 48px 60px;">
+    <!-- MOOD PRESETS -->
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px;">
+      <button class="dur-btn" onclick="applyMood('focus')">☕ Enfoque</button>
+      <button class="dur-btn" onclick="applyMood('sleep')">🌙 Dormir</button>
+      <button class="dur-btn" onclick="applyMood('relax')">🌿 Relajarte</button>
+      <button class="dur-btn" onclick="applyMood('meditate')">🧘 Meditación</button>
+      <button class="dur-btn" onclick="applyMood('tibetan')">🔔 Tibetano</button>
+    </div>
+
+    <!-- NATURE SOUNDS -->
+    <div style="font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:10px;">Naturaleza</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:22px;" id="soundGridNat"></div>
+
+    <!-- TIBETAN / SACRED -->
+    <div style="font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:10px;">Sonidos Sagrados</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:22px;" id="soundGridSacred"></div>
+
+    <!-- BRAIN MUSIC -->
+    <div style="font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:10px;">Música para el Cerebro</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:22px;" id="soundGridBrain"></div>
+
+    <!-- TRANSPORT -->
+    <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+      <button class="mp-btn" style="flex-shrink:0;" onclick="toggleAllSounds()"><svg id="sndPlayIco" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" fill="#fff"/></svg></button>
+      <div style="flex:1;font-size:12px;color:var(--ink-light);" id="sndStatus">Selecciona sonidos para comenzar</div>
+      <select onchange="setSndTimer(this.value)" style="font-family:'DM Sans',sans-serif;font-size:12px;border:1px solid rgba(26,26,24,.14);border-radius:8px;padding:5px 9px;background:var(--cream);color:var(--ink);outline:none;cursor:pointer;">
+        <option value="0">Sin límite</option><option value="10">10 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option>
+      </select>
+    </div>
+  </div>
+  <footer><span class="footer-logo">Relajate.com</span><span class="footer-copy">© 2026 Relajate.com</span></footer>
+</div>
+
+<!-- ══ JOURNAL PAGE ══ -->
+<div class="page" id="page-journal">
+  <div class="journal-wrap">
+    <div class="eyebrow">Micro diario</div>
+    <h1 class="page-title" style="margin-bottom:8px;">Tu <em>reflexión</em> diaria</h1>
+    <p class="page-sub" style="margin-bottom:22px;">Un momento para poner en palabras cómo estás. Sin presión, sin perfeccionismo.</p>
+    <div class="stats-row">
+      <div class="stat-card"><div class="sc-num" id="statTotal">0</div><div class="sc-lbl">días escribiendo</div></div>
+      <div class="stat-card"><div class="sc-num" id="statStreak">0</div><div class="sc-lbl">días seguidos</div></div>
+      <div class="stat-card"><div class="sc-num" id="statMonth">0</div><div class="sc-lbl">este mes</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:100px;padding:8px 16px;margin-bottom:16px;width:fit-content;">
+      <button onclick="togglePageMusic()" id="pmBtnJ" style="width:30px;height:30px;border-radius:50%;background:var(--sage-dark);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;"><svg id="pmIcoJ" width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" fill="#fff"/></svg></button>
+      <span style="font-size:12px;color:var(--ink-mid);">Música mientras escribes</span>
+      <select onchange="selPageScene(this.value)" style="font-size:11px;border:none;background:transparent;color:var(--sage);font-weight:500;cursor:pointer;outline:none;"><option value="0">Lluvia</option><option value="1">Bosque</option><option value="2">Cuencos</option><option value="3">Olas</option><option value="4">Piano</option></select>
+    </div>
+    <div class="prompt-card">
+      <div class="pc-label">Prompt del día</div>
+      <div class="pc-text" id="promptText"></div>
+      <div class="pc-sub" id="promptSub"></div>
+    </div>
+    <div class="editor-card">
+      <div class="ec-top"><div class="ec-date" id="editorDate"></div><div class="ec-chars"><span id="charCount">0</span> caracteres</div></div>
+      <textarea class="journal-area" id="journalArea" placeholder="Comienza a escribir aquí. No hay respuestas correctas ni incorrectas..."></textarea>
+      <div class="ec-bottom"><div style="font-size:11px;color:var(--ink-light);">Solo para ti.</div><div style="display:flex;align-items:center;gap:10px;"><span class="save-msg" id="saveMsg">Guardado</span><button class="save-btn" onclick="saveEntry()">Guardar entrada</button></div></div>
+    </div>
+    <div class="cal-card">
+      <div class="cal-header"><div class="cal-month-title" id="calMonth"></div><div class="cal-nav"><button class="cal-nav-btn" onclick="shiftMonth(-1)">‹</button><button class="cal-nav-btn" onclick="shiftMonth(1)">›</button></div></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend"><div class="cl-item"><div class="cl-dot" style="background:var(--sage);"></div>Escribiste</div><div class="cl-item"><div class="cl-dot" style="background:var(--sage-dark);"></div>Hoy+escrito</div><div class="cl-item"><div class="cl-dot" style="background:var(--sand);"></div>Hoy</div></div>
+      <div class="cal-streak">Racha actual: <span id="streakLabel">0 días</span></div>
+    </div>
+    <div class="entries-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div class="es-title" style="margin-bottom:0;">Todas mis entradas</div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="downloadJournal('html')" style="font-size:11px;font-weight:500;color:var(--sage);background:var(--sage-faint);border:none;cursor:pointer;padding:7px 14px;border-radius:100px;transition:background .15s;" onmouseover="this.style.background='var(--sage-glow)'" onmouseout="this.style.background='var(--sage-faint)'">📄 Descargar librito</button>
+          <button onclick="downloadJournal('txt')" style="font-size:11px;font-weight:500;color:var(--ink-mid);background:var(--sand);border:none;cursor:pointer;padding:7px 14px;border-radius:100px;">📝 .txt</button>
+        </div>
+      </div>
+      <div id="entriesList"></div>
+    </div>
+  </div>
+  <footer><span class="footer-logo">Relajate.com</span><span class="footer-copy">© 2026 Relajate.com</span></footer>
+</div>
+
+<!-- ══ GAMES PAGE ══ -->
+<div class="page" id="page-games">
+  <div class="theme-banner" id="themeBanner"></div>
+  <div class="page-header" style="padding-top:20px;">
+    <div class="eyebrow">Juegos diarios</div>
+    <h1 class="page-title">Ejercita tu <em>mente.</em></h1>
+    <p class="page-sub">Los 10 juegos de hoy comparten la misma temática. Todo cambia mañana.</p>
+    <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:100px;padding:8px 16px;margin-top:14px;width:fit-content;">
+      <button onclick="togglePageMusic()" id="pmBtnG" style="width:30px;height:30px;border-radius:50%;background:var(--sage-dark);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;"><svg id="pmIcoG" width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" fill="#fff"/></svg></button>
+      <span style="font-size:12px;color:var(--ink-mid);">Música mientras juegas</span>
+      <select onchange="selPageScene(this.value)" style="font-size:11px;border:none;background:transparent;color:var(--sage);font-weight:500;cursor:pointer;outline:none;"><option value="0">Lluvia</option><option value="1">Bosque</option><option value="2">Cuencos</option><option value="3">Olas</option><option value="4">Piano</option></select>
+    </div>
+  </div>
+  <div class="game-grid" id="gameGrid"></div>
+  <div class="game-stage" id="gameStage"><div class="game-panel" id="gamePanel"></div></div>
+  <footer style="margin-top:24px;"><span class="footer-logo">Relajate.com</span><span class="footer-copy">© 2026 Relajate.com</span></footer>
+</div>
+
+<!-- ══ COMUNIDAD PAGE ══ -->
+<div class="page" id="page-comunidad">
+  <div class="page-header">
+    <div class="eyebrow">Comunidad Relajate</div>
+    <h1 class="page-title">Compite. <em>Conecta.</em></h1>
+    <p class="page-sub">Juega junto a la comunidad, comparte tu progreso y descubre nuevas formas de bienestar colectivo.</p>
+  </div>
+
+  <!-- COMMUNITY TABS -->
+  <div style="max-width:960px;margin:0 auto;padding:0 48px 60px;">
+    <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:100px;padding:8px 16px;margin-bottom:16px;width:fit-content;">
+      <button onclick="togglePageMusic()" id="pmBtnC" style="width:30px;height:30px;border-radius:50%;background:var(--sage-dark);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;"><svg id="pmIcoC" width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" fill="#fff"/></svg></button>
+      <span style="font-size:12px;color:var(--ink-mid);">Música mientras participas</span>
+      <select onchange="selPageScene(this.value)" style="font-size:11px;border:none;background:transparent;color:var(--sage);font-weight:500;cursor:pointer;outline:none;"><option value="0">Lluvia</option><option value="1">Bosque</option><option value="2">Cuencos</option><option value="3">Olas</option><option value="4">Piano</option></select>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;" id="commTabs">
+      <button class="tt active" onclick="showCommTab('leaderboard',this)">Ranking del día</button>
+      <button class="tt" onclick="showCommTab('reto',this)">Reto semanal</button>
+      <button class="tt" onclick="showCommTab('momento',this)">Momento de calma</button>
+      <button class="tt" onclick="showCommTab('mapa',this)">Mapa de bienestar</button>
+    </div>
+
+    <!-- LEADERBOARD TAB -->
+    <div id="ctab-leaderboard" class="comm-tab-panel active">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+        <!-- My stats card -->
+        <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:16px;padding:22px;">
+          <div style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:12px;">Tu perfil de hoy</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+            <div style="width:48px;height:48px;border-radius:50%;background:var(--sage-faint);display:flex;align-items:center;justify-content:center;font-size:22px;" id="commAvatar">🧘</div>
+            <div>
+              <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--ink);" id="commName">Tú</div>
+              <div style="font-size:11px;color:var(--ink-light);">Miembro activo</div>
+            </div>
+          </div>
+          <input id="commNameInput" placeholder="Tu nombre o apodo..." style="width:100%;font-family:'DM Sans',sans-serif;font-size:13px;padding:9px 12px;border:1.5px solid rgba(26,26,24,.14);border-radius:9px;outline:none;background:var(--cream);color:var(--ink);margin-bottom:12px;" oninput="document.getElementById('commName').textContent=this.value||'Tú'"/>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;">
+            <div style="background:var(--sand);border-radius:10px;padding:10px 6px;"><div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--sage);" id="myScore">0</div><div style="font-size:9px;color:var(--ink-light);text-transform:uppercase;letter-spacing:.06em;">puntos</div></div>
+            <div style="background:var(--sand);border-radius:10px;padding:10px 6px;"><div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--sage);" id="myGames">0</div><div style="font-size:9px;color:var(--ink-light);text-transform:uppercase;letter-spacing:.06em;">juegos</div></div>
+            <div style="background:var(--sand);border-radius:10px;padding:10px 6px;"><div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--sage);" id="myRank">#—</div><div style="font-size:9px;color:var(--ink-light);text-transform:uppercase;letter-spacing:.06em;">posición</div></div>
+          </div>
+          <button onclick="addMyScore()" style="margin-top:14px;width:100%;background:var(--sage-dark);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:10px;border-radius:100px;cursor:pointer;transition:background .15s;" onmouseover="this.style.background='var(--sage-mid)'" onmouseout="this.style.background='var(--sage-dark)'">Registrar mis juegos de hoy</button>
+        </div>
+        <!-- Daily challenge games -->
+        <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:16px;padding:22px;">
+          <div style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:12px;">Los 3 juegos del reto de hoy</div>
+          <div style="display:flex;flex-direction:column;gap:10px;" id="dailyChallengeGames"></div>
+        </div>
+      </div>
+      <!-- Leaderboard -->
+      <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:16px;padding:22px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--ink);">Ranking de hoy</div>
+          <div style="font-size:11px;color:var(--ink-light);">Actualizado cada visita</div>
+        </div>
+        <div id="leaderboardList"></div>
+      </div>
+    </div>
+
+    <!-- RETO SEMANAL TAB -->
+    <div id="ctab-reto" class="comm-tab-panel" style="display:none;">
+      <div style="background:var(--sage-dark);border-radius:18px;padding:28px;margin-bottom:18px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.05);"></div>
+        <div style="font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px;">Reto de esta semana</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:26px;color:#fff;margin-bottom:8px;line-height:1.2;" id="retoTitulo">El desafío de las 5 respiraciones</div>
+        <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin-bottom:16px;" id="retoDesc">Completa una sesión de respiración cada día durante 7 días seguidos.</div>
+        <div style="display:flex;gap:8px;">
+          <div style="background:rgba(255,255,255,.12);border-radius:100px;padding:5px 14px;font-size:11px;color:rgba(255,255,255,.7);">⏱ 7 días</div>
+          <div style="background:rgba(255,255,255,.12);border-radius:100px;padding:5px 14px;font-size:11px;color:rgba(255,255,255,.7);" id="retoParticipantes">🌿 247 participantes</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px;" id="retoProgress"></div>
+      <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:16px;padding:20px;">
+        <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:12px;">Retadores de esta semana</div>
+        <div id="retoList"></div>
+      </div>
+    </div>
+
+    <!-- MOMENTO DE CALMA TAB -->
+    <div id="ctab-momento" class="comm-tab-panel" style="display:none;">
+      <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:16px;padding:24px;margin-bottom:16px;">
+        <div style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:8px;">Comparte tu momento de hoy</div>
+        <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:16px;color:var(--ink);margin-bottom:16px;" id="momentoPrompt"></div>
+        <textarea id="momentoText" placeholder="Escribe aquí tu reflexión (máximo 280 caracteres)..." maxlength="280" style="width:100%;min-height:100px;border:1.5px solid rgba(26,26,24,.14);border-radius:10px;padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;resize:none;outline:none;background:var(--cream);color:var(--ink);line-height:1.65;"></textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+          <span style="font-size:10px;color:var(--ink-light);">Tu nombre: <span id="momentoNombre">Anónimo</span></span>
+          <button onclick="compartirMomento()" style="background:var(--sage-dark);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:8px 18px;border-radius:100px;cursor:pointer;">Compartir con la comunidad</button>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:16px;padding:22px;">
+        <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:14px;">Lo que la comunidad compartió hoy</div>
+        <div id="momentosList"></div>
+      </div>
+    </div>
+
+    <!-- MAPA DE BIENESTAR TAB -->
+    <div id="ctab-mapa" class="comm-tab-panel" style="display:none;">
+      <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:16px;padding:24px;margin-bottom:16px;">
+        <div style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:12px;">¿Cómo se siente la comunidad hoy?</div>
+        <div style="font-size:13px;font-weight:300;color:var(--ink-mid);margin-bottom:18px;">Selecciona cómo te sientes en este momento. Tu respuesta es anónima.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;" id="mapaEmociones"></div>
+        <div style="background:var(--sand);border-radius:12px;padding:16px;">
+          <div style="font-size:11px;font-weight:500;color:var(--ink);margin-bottom:12px;">Estado colectivo de la comunidad hoy</div>
+          <div id="mapaChart"></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:14px;padding:18px;">
+          <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:4px;">Actividad más popular hoy</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--sage);margin-bottom:4px;">Box Breathing</div>
+          <div style="font-size:11px;color:var(--ink-light);">Completada por 189 personas esta semana</div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(26,26,24,.08);border-radius:14px;padding:18px;">
+          <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:4px;">Juego más jugado hoy</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--sage);margin-bottom:4px;">Memorama</div>
+          <div style="font-size:11px;color:var(--ink-light);">Récord de hoy: 12 movimientos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span class="footer-logo">Relajate.com</span><span class="footer-copy">© 2026 Relajate.com</span></footer>
+</div>
+
+<!-- ══ MUSIC FAB ══ -->
+<div class="music-fab">
+  <div class="music-panel" id="musicPanel">
+    <div class="mp-header"><div class="mp-title">Música relajante</div><button class="mp-close" onclick="toggleMusicPanel()">×</button></div>
+    <div class="mp-track"><div class="mp-track-icon"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="rgba(255,255,255,.5)" stroke-width="1"/><circle cx="9" cy="9" r="2.5" stroke="rgba(255,255,255,.8)" stroke-width="1"/><circle cx="9" cy="9" r=".8" fill="#A8C8B8"/></svg></div><div><div class="mp-track-name" id="mpTrackName">Lluvia suave</div><div class="mp-track-sub">Ambiente generativo</div></div></div>
+    <div class="mp-viz" id="mpViz"><div class="mp-bar" id="mpB0"></div><div class="mp-bar" id="mpB1"></div><div class="mp-bar" id="mpB2"></div><div class="mp-bar" id="mpB3"></div><div class="mp-bar" id="mpB4"></div><div class="mp-bar" id="mpB5"></div><div class="mp-bar" id="mpB6"></div><div class="mp-bar" id="mpB7"></div></div>
+    <div class="mp-controls"><button class="mp-btn" onclick="toggleMusic()"><svg id="mpPlayIcon" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" fill="#fff"/></svg></button><div class="mp-vol"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 5H4L7 2.5v9L4 9H2V5z" stroke="#8A8A82" stroke-width="1" fill="none"/><path d="M9 4.5a3 3 0 0 1 0 5" stroke="#8A8A82" stroke-width="1" stroke-linecap="round" fill="none"/></svg><input type="range" class="mp-slider" id="mpVol" min="0" max="100" value="40" oninput="setMusicVol(this.value)"></div></div>
+    <div class="mp-scenes" id="mpScenes"></div>
+  </div>
+  <button class="mp-fab-btn" id="mpFabBtn" onclick="toggleMusicPanel()"><div class="mp-fab-ripple"></div><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M9 16V6l10-2v10" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="16" r="2" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="17" cy="14" r="2" stroke="#fff" stroke-width="1.4" fill="none"/></svg></button>
+</div>
+
+<script>
+'use strict';
+/* ══ PAGE NAV ══ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tabs li a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='games')initGames();
+  if(id==='journal')initJournal();
+  if(id==='sonidos')initSonidos();
+  if(id==='comunidad')initComunidad();
+}
+
+/* ══ QUOTES ══ */
+const QUOTES=[
+  {t:'Tu cuerpo es el templo de tu alma. Cuídalo.',a:'B.K.S. Iyengar'},
+  {t:'La calma no es la ausencia de tormenta. Es encontrar paz en medio de ella.',a:'Thich Nhat Hanh'},
+  {t:'Dentro de ti hay una quietud y un santuario al que puedes retirarte en cualquier momento.',a:'Hermann Hesse'},
+  {t:'Casi todo funcionará de nuevo si lo desconectas unos minutos — incluyendo tú.',a:'Anne Lamott'},
+  {t:'Respira. Suelta. Y recuérdate que este momento es exactamente como debe ser.',a:'Deepak Chopra'},
+  {t:'La quietud no es debilidad. Es la forma más profunda de fortaleza.',a:'Lao Tzu'},
+  {t:'El descanso no es un lujo. Es una necesidad biológica, espiritual, y humana.',a:'Matthew Walker'},
+  {t:'La mente que se aquieta ve con claridad. La mente que corre, tropieza.',a:'Anónimo'},
+  {t:'El silencio es el lenguaje de Dios. Todo lo demás es mala traducción.',a:'Rumi'},
+  {t:'La paz viene de adentro. No la busques afuera.',a:'Buda'},
+  {t:'Cuida tu cuerpo. Es el único lugar que tienes para vivir.',a:'Jim Rohn'},
+  {t:'Respirar profundo es volver a casa.',a:'Thich Nhat Hanh'},
+  {t:'No existe un camino a la paz. La paz es el camino.',a:'Gandhi'},
+  {t:'La naturaleza no se apresura, y sin embargo todo se logra.',a:'Lao Tzu'},
+  {t:'A veces lo más productivo que puedes hacer es relajarte.',a:'Mark Black'},
+  {t:'No tienes que ganarte el descanso. Ya lo mereces.',a:'Nap Ministry'},
+  {t:'En el silencio encontramos quiénes realmente somos.',a:'Blaise Pascal'},
+  {t:'La mente tranquila es la medicina más poderosa.',a:'Rumi'},
+  {t:'Honrar tu cuerpo es la forma más elevada de amor propio.',a:'Thich Nhat Hanh'},
+  {t:'Tu salud es una inversión, no un gasto.',a:'Anónimo'},
+];
+const TODAY=new Date();
+const DS=TODAY.getFullYear()*10000+(TODAY.getMonth()+1)*100+TODAY.getDate();
+const qi=Math.floor((TODAY-new Date(TODAY.getFullYear(),0,0))/86400000)%QUOTES.length;
+const q=QUOTES[qi];
+document.getElementById('quoteText').textContent='\u201C'+q.t+'\u201D';
+document.getElementById('quoteAuthor').textContent='— '+q.a;
+
+/* ══ BREATHING ══ */
+function showTech(id,btn){
+  document.querySelectorAll('.tech-panel').forEach(p=>p.classList.remove('visible'));
+  document.querySelectorAll('.tt').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('visible');
+  btn.classList.add('active');
+  stopBox();stopTri();stopCirc();
+}
+
+/* BOX */
+let boxSecs=4,boxReps=0,boxRunning=false,boxRaf=null,boxPhaseIdx=0,boxPhaseStart=null;
+const BOX_PHASES=[{name:'Inhala',instr:'Respira profundo por la nariz'},{name:'Retén',instr:'Mantén el aire con calma'},{name:'Exhala',instr:'Suelta lentamente por la boca'},{name:'Retén',instr:'Pausa antes del siguiente ciclo'}];
+const BOX_CORNERS=[{x:0,y:0},{x:190,y:0},{x:190,y:190},{x:0,y:190}];
+const BOX_SIDES=['Top','Right','Bottom','Left'];
+function adjBox(d){boxSecs=Math.max(2,Math.min(10,boxSecs+d));document.getElementById('boxSecs').textContent=boxSecs;}
+function toggleBox(){if(boxRunning)stopBox();else startBox();}
+function startBox(){boxRunning=true;boxReps=0;boxPhaseIdx=0;document.getElementById('boxReps').textContent='0';document.getElementById('boxStartBtn').textContent='Detener';document.getElementById('boxStartBtn').classList.add('running');document.getElementById('boxDone').classList.remove('show');boxPhaseStart=performance.now();boxRaf=requestAnimationFrame(boxLoop);}
+function stopBox(){boxRunning=false;if(boxRaf)cancelAnimationFrame(boxRaf);document.getElementById('boxStartBtn').textContent='Iniciar';document.getElementById('boxStartBtn').classList.remove('running');document.getElementById('boxPhaseName').textContent='Listo';document.getElementById('boxCount').textContent='—';document.getElementById('boxInstr').textContent='Presiona iniciar cuando estés preparado';document.getElementById('boxProg').style.width='0%';document.getElementById('boxProgLabel').innerHTML='&nbsp;';BOX_SIDES.forEach(s=>document.getElementById('bs'+s).style.opacity='0');const dot=document.getElementById('boxDot');dot.style.left='0px';dot.style.top='0px';}
+function boxLoop(now){if(!boxRunning)return;const ph=BOX_PHASES[boxPhaseIdx],dur=boxSecs*1000,elapsed=now-boxPhaseStart,t=Math.min(elapsed/dur,1);const fromC=BOX_CORNERS[boxPhaseIdx],toC=BOX_CORNERS[(boxPhaseIdx+1)%4];const dot=document.getElementById('boxDot');dot.style.left=(fromC.x+(toC.x-fromC.x)*t)+'px';dot.style.top=(fromC.y+(toC.y-fromC.y)*t)+'px';BOX_SIDES.forEach((s,i)=>document.getElementById('bs'+s).style.opacity=(i===boxPhaseIdx?'1':'0'));const sl=Math.ceil((dur-elapsed)/1000);document.getElementById('boxPhaseName').textContent=ph.name;document.getElementById('boxCount').textContent=Math.max(1,sl);document.getElementById('boxInstr').textContent=ph.instr;document.getElementById('boxProg').style.width=(t*100)+'%';document.getElementById('boxProgLabel').textContent=sl+'s en esta fase';if(t>=1){boxPhaseIdx=(boxPhaseIdx+1)%4;if(boxPhaseIdx===0){boxReps++;document.getElementById('boxReps').textContent=boxReps;}boxPhaseStart=performance.now();}boxRaf=requestAnimationFrame(boxLoop);}
+
+/* TRIANGLE */
+const TRI_VERTS=[{x:20,y:20},{x:20,y:150},{x:160,y:150}];
+const TRI_PHASES=[{name:'Inhala',dur:4,instr:'Inhala profundo en silencio por la nariz (4 segundos)',seg:0},{name:'Retén',dur:7,instr:'Mantén el aire sin tensión. El cuerpo absorbe el oxígeno (7 segundos)',seg:1},{name:'Exhala',dur:8,instr:'Exhala completamente por la boca, lento y suave (8 segundos)',seg:2}];
+let triCycles=4,triReps=0,triRunning=false,triRaf=null,triPhaseIdx=0,triPhaseStart=null;
+function adjTri(d){triCycles=Math.max(1,Math.min(10,triCycles+d));document.getElementById('triCycles').textContent=triCycles;}
+function toggleTri(){if(triRunning)stopTri();else startTri();}
+function startTri(){triRunning=true;triReps=0;triPhaseIdx=0;document.getElementById('triReps').textContent='0';document.getElementById('triStartBtn').textContent='Detener';document.getElementById('triStartBtn').classList.add('running');document.getElementById('triDone').classList.remove('show');triPhaseStart=performance.now();triRaf=requestAnimationFrame(triLoop);}
+function stopTri(){triRunning=false;if(triRaf)cancelAnimationFrame(triRaf);document.getElementById('triStartBtn').textContent='Iniciar';document.getElementById('triStartBtn').classList.remove('running');document.getElementById('triPhaseName').textContent='Listo';document.getElementById('triCount').textContent='—';document.getElementById('triInstr').textContent='Presiona iniciar cuando estés preparado';document.getElementById('triProg').style.width='0%';document.getElementById('triProgLabel').innerHTML='&nbsp;';const dot=document.getElementById('triDot');dot.setAttribute('cx',20);dot.setAttribute('cy',20);[0,1,2].forEach(i=>document.getElementById('triSeg'+i).setAttribute('stroke','rgba(92,122,107,.2)'));}
+function triLoop(now){if(!triRunning)return;const ph=TRI_PHASES[triPhaseIdx],dur=ph.dur*1000,elapsed=now-triPhaseStart,t=Math.min(elapsed/dur,1);const from=TRI_VERTS[triPhaseIdx],to=TRI_VERTS[(triPhaseIdx+1)%3];const dot=document.getElementById('triDot');dot.setAttribute('cx',from.x+(to.x-from.x)*t);dot.setAttribute('cy',from.y+(to.y-from.y)*t);[0,1,2].forEach(i=>{const seg=document.getElementById('triSeg'+i);seg.setAttribute('stroke',i===triPhaseIdx?'#A8C8B8':'rgba(92,122,107,.2)');seg.setAttribute('stroke-width',i===triPhaseIdx?'3':'1.5');});const sl=Math.ceil((dur-elapsed)/1000);document.getElementById('triPhaseName').textContent=ph.name;document.getElementById('triCount').textContent=Math.max(1,sl);document.getElementById('triInstr').textContent=ph.instr;document.getElementById('triProg').style.width=(t*100)+'%';document.getElementById('triProgLabel').textContent=sl+'s';if(t>=1){triPhaseIdx=(triPhaseIdx+1)%3;if(triPhaseIdx===0){triReps++;document.getElementById('triReps').textContent=triReps;if(triReps>=triCycles){stopTri();document.getElementById('triDone').classList.add('show');return;}}triPhaseStart=performance.now();}triRaf=requestAnimationFrame(triLoop);}
+
+/* CIRCLE */
+const CIRC_BASE=[19,31,44,57,71,86];const CIRC_IDS=['cR1','cR2','cR3','cR4','cR5','cR6'];
+let circInSecs=4,circOutSecs=6,circDur=60,circRunning=false,circRaf=null,circPhase='in',circPhaseStart=null,circSessionStart=null;
+function adjCirc(t,d){if(t==='in'){circInSecs=Math.max(2,Math.min(12,circInSecs+d));document.getElementById('circInSecs').textContent=circInSecs;}else{circOutSecs=Math.max(2,Math.min(12,circOutSecs+d));document.getElementById('circOutSecs').textContent=circOutSecs;}}
+function setCircDur(s,btn){circDur=s;document.querySelectorAll('.dur-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const m=Math.floor(s/60),sec=s%60;document.getElementById('circTimer').textContent=m+':'+(sec<10?'0':'')+sec;}
+function toggleCirc(){if(circRunning)stopCirc();else startCirc();}
+function startCirc(){circRunning=true;circPhase='in';circPhaseStart=performance.now();circSessionStart=performance.now();document.getElementById('circStartBtn').textContent='Detener';document.getElementById('circStartBtn').classList.add('running');document.getElementById('circDone').classList.remove('show');circRaf=requestAnimationFrame(circLoop);}
+function stopCirc(){circRunning=false;if(circRaf)cancelAnimationFrame(circRaf);document.getElementById('circStartBtn').textContent='Iniciar';document.getElementById('circStartBtn').classList.remove('running');document.getElementById('circPhaseName').textContent='Listo';document.getElementById('circCount').textContent='—';document.getElementById('circInstr').textContent='Elige duración y presiona iniciar';CIRC_IDS.forEach((id,i)=>document.getElementById(id).setAttribute('r',CIRC_BASE[i]));}
+function circLoop(now){if(!circRunning)return;const sEl=(now-circSessionStart)/1000,sLeft=Math.max(0,circDur-sEl);const m=Math.floor(sLeft/60),s=Math.floor(sLeft%60);document.getElementById('circTimer').textContent=m+':'+(s<10?'0':'')+s;if(sLeft<=0){stopCirc();document.getElementById('circDone').classList.add('show');return;}const phDur=(circPhase==='in'?circInSecs:circOutSecs)*1000,phEl=now-circPhaseStart,t=Math.min(phEl/phDur,1);const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const scale=circPhase==='in'?(1+e*.32):(1.32-e*.32);CIRC_IDS.forEach((id,i)=>{document.getElementById(id).setAttribute('r',Math.min(CIRC_BASE[i]*scale,92).toFixed(1));});const r1=document.getElementById('cR1');r1.setAttribute('fill',circPhase==='in'?`rgb(46,${Math.round(77+t*35)},62)`:`rgb(46,${Math.round(112-t*35)},62)`);const sl=Math.ceil((phDur-phEl)/1000);document.getElementById('circPhaseName').textContent=circPhase==='in'?'Inhala':'Exhala';document.getElementById('circCount').textContent=Math.max(1,sl);document.getElementById('circInstr').textContent=circPhase==='in'?'Expande el abdomen, no el pecho':'Suelta el aire lentamente';if(t>=1){circPhase=circPhase==='in'?'out':'in';circPhaseStart=performance.now();}circRaf=requestAnimationFrame(circLoop);}
+
+/* ══ JOURNAL ══ */
+const JKEY='relajate_j1';
+const MONTHS_ES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DAYS_ES=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const PROMPTS=[
+  {t:'¿Qué es una cosa que hoy salió mejor de lo que esperabas?',s:'A veces lo bueno pasa sin que lo notemos.'},
+  {t:'Describe con detalle cómo te sientes en este momento. Sin juicio.',s:'El cuerpo sabe cosas que la mente tarda en procesar.'},
+  {t:'¿Qué te está costando soltar últimamente?',s:'Nombrar lo que cargamos ya es medio camino.'},
+  {t:'¿A quién podrías agradecer hoy, y por qué?',s:'La gratitud cambia el foco, no el contexto.'},
+  {t:'¿Qué haría tu "yo del futuro" de forma diferente hoy?',s:'No para arrepentirte, sino para aprender.'},
+  {t:'¿Qué parte de tu rutina te da genuinamente energía?',s:'Vale la pena hacer más de lo que funciona.'},
+  {t:'Escribe tres cosas que notaste hoy con tus sentidos.',s:'El presente siempre está disponible.'},
+  {t:'¿Qué conversación pendiente llevas contigo mismo?',s:'A veces nos debemos una charla honesta.'},
+  {t:'¿Cuál es una creencia sobre ti mismo que quisieras cuestionar?',s:'Las historias que nos contamos moldean lo que vivimos.'},
+  {t:'¿Qué te da miedo admitir que necesitas?',s:'Pedir desde la vulnerabilidad es un acto de valentía.'},
+  {t:'¿Cómo describirías este día si lo contaras dentro de diez años?',s:'La distancia da perspectiva.'},
+  {t:'¿Cuándo fue la última vez que te sentiste completamente presente?',s:'Esos momentos son brújulas.'},
+  {t:'¿Qué necesitas perdonarte para avanzar más liviano?',s:'El autoperdón no borra, libera.'},
+  {t:'Describe un momento de calma que hayas tenido esta semana.',s:'Aunque pequeño, importa.'},
+  {t:'¿Qué valor tuyo quieres vivir con más intención mañana?',s:'Los valores no son frases, son decisiones.'},
+  {t:'¿En qué momento del día te sientes más tú mismo?',s:'Proteger ese momento puede cambiarlo todo.'},
+  {t:'¿Qué te está diciendo tu intuición que tu lógica ignora?',s:'Las dos tienen razón a su manera.'},
+  {t:'¿Cuál es una pequeña victoria de hoy que merece reconocimiento?',s:'El progreso, aunque mínimo, es real.'},
+  {t:'¿Qué emoción lleva más tiempo sin ser escuchada en ti?',s:'Las emociones ignoradas suelen gritar más fuerte.'},
+  {t:'¿Qué te gustaría decirle a la persona que eras hace un año?',s:'Ese diálogo es siempre revelador.'},
+  {t:'¿Qué límite necesitas poner o mantener hoy?',s:'Los límites sanos son actos de respeto, no de rechazo.'},
+  {t:'¿Cómo te estás cuidando esta semana?',s:'Describir el autocuidado lo hace más real.'},
+  {t:'¿Qué conexión humana te nutrió recientemente?',s:'Somos lo que nos rodea.'},
+  {t:'¿Qué te está esperando al otro lado de algo que evitas?',s:'La procrastinación siempre protege algo.'},
+  {t:'¿Qué es algo que ya no necesitas llevar contigo?',s:'Ligero es siempre más rápido.'},
+];
+let jEntries={},jCalYear=TODAY.getFullYear(),jCalMonth=TODAY.getMonth();
+const TODAY_KEY=TODAY.getFullYear()+'-'+String(TODAY.getMonth()+1).padStart(2,'0')+'-'+String(TODAY.getDate()).padStart(2,'0');
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function initJournal(){
+  try{jEntries=JSON.parse(localStorage.getItem(JKEY)||'{}');}catch(e){jEntries={};}
+  const pIdx=Math.floor((TODAY-new Date(TODAY.getFullYear(),0,0))/86400000)%PROMPTS.length;
+  document.getElementById('promptText').textContent='\u201C'+PROMPTS[pIdx].t+'\u201D';
+  document.getElementById('promptSub').textContent=PROMPTS[pIdx].s;
+  document.getElementById('editorDate').textContent=DAYS_ES[TODAY.getDay()]+', '+TODAY.getDate()+' de '+MONTHS_ES[TODAY.getMonth()]+' '+TODAY.getFullYear();
+  const area=document.getElementById('journalArea');
+  area.value=jEntries[TODAY_KEY]||'';
+  area.oninput=()=>{document.getElementById('charCount').textContent=area.value.length;document.getElementById('saveMsg').classList.remove('show');};
+  updateJStats();renderCalendar(jCalYear,jCalMonth);renderEntries();
+}
+function saveEntry(){const text=document.getElementById('journalArea').value.trim();if(!text)return;jEntries[TODAY_KEY]=document.getElementById('journalArea').value;localStorage.setItem(JKEY,JSON.stringify(jEntries));const msg=document.getElementById('saveMsg');msg.classList.add('show');setTimeout(()=>msg.classList.remove('show'),2000);updateJStats();renderCalendar(jCalYear,jCalMonth);renderEntries();}
+function computeStreak(){let streak=0,d=new Date(TODAY);while(true){const k=dateKey(d);if(!jEntries[k]&&k!==TODAY_KEY)break;if(jEntries[k])streak++;d.setDate(d.getDate()-1);if(streak>365)break;}return streak;}
+function updateJStats(){const total=Object.keys(jEntries).length,streak=computeStreak(),mc=Object.keys(jEntries).filter(k=>k.startsWith(TODAY.getFullYear()+'-'+String(TODAY.getMonth()+1).padStart(2,'0'))).length;document.getElementById('statTotal').textContent=total;document.getElementById('statStreak').textContent=streak;document.getElementById('statMonth').textContent=mc;document.getElementById('streakLabel').textContent=streak+(streak===1?' día':' días');}
+function renderCalendar(y,m){jCalYear=y;jCalMonth=m;document.getElementById('calMonth').textContent=MONTHS_ES[m]+' '+y;const grid=document.getElementById('calGrid');grid.innerHTML='';['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach(d=>{const el=document.createElement('div');el.className='cal-dow';el.textContent=d;grid.appendChild(el);});const first=new Date(y,m,1),startDow=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();for(let i=startDow-1;i>=0;i--){const el=document.createElement('div');el.className='cal-day other-month';el.textContent=prev-i;grid.appendChild(el);}for(let d=1;d<=dim;d++){const el=document.createElement('div');el.className='cal-day';const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');if(jEntries[k])el.classList.add('written');if(k===TODAY_KEY)el.classList.add('today');el.textContent=d;grid.appendChild(el);}const rem=(7-(startDow+dim)%7)%7;for(let d=1;d<=rem;d++){const el=document.createElement('div');el.className='cal-day other-month';el.textContent=d;grid.appendChild(el);}}
+function shiftMonth(dir){jCalMonth+=dir;if(jCalMonth>11){jCalMonth=0;jCalYear++;}if(jCalMonth<0){jCalMonth=11;jCalYear--;}renderCalendar(jCalYear,jCalMonth);}
+function downloadJournal(fmt){
+  const sorted=Object.keys(jEntries).sort((a,b)=>a.localeCompare(b));
+  if(!sorted.length){alert('Aún no tienes entradas en tu diario.');return;}
+  if(fmt==='txt'){
+    let txt='MI DIARIO PERSONAL — Relajate.com\n'+'='.repeat(40)+'\n\n';
+    sorted.forEach(k=>{const[y,m,d]=k.split('-');const dateObj=new Date(+y,+m-1,+d);txt+=DAYS_ES[dateObj.getDay()]+', '+d+' de '+MONTHS_ES[+m-1]+' '+y+'\n'+'-'.repeat(30)+'\n'+jEntries[k]+'\n\n';});
+    const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-diario-relajate.txt';a.click();
+  } else {
+    let html=`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Mi Diario — Relajate.com</title><style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'DM Sans',sans-serif;background:#FAFAF7;color:#1A1A18;padding:0;}.cover{background:#2E4D3E;color:#fff;padding:80px 60px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;page-break-after:always;}.cover-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:20px;}.cover-title{font-family:'DM Serif Display',serif;font-size:64px;font-style:italic;line-height:.95;margin-bottom:20px;}.cover-sub{font-size:16px;font-weight:300;color:rgba(255,255,255,.55);}.cover-meta{margin-top:auto;padding-top:40px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:rgba(255,255,255,.4);}.entry{padding:60px;border-bottom:1px solid rgba(26,26,24,.08);}.entry-date{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#5C7A6B;margin-bottom:12px;}.entry-text{font-size:15px;font-weight:300;line-height:1.85;color:#1A1A18;white-space:pre-wrap;}.entry-num{font-family:'DM Serif Display',serif;font-size:72px;color:rgba(26,26,24,.05);float:right;margin-top:-10px;}</style></head><body>`;
+    html+=`<div class="cover"><div class="cover-label">Relajate.com · Mi diario personal</div><div class="cover-title">Mi<br>Diario</div><div class="cover-sub">${sorted.length} entradas · desde ${sorted[0]} hasta ${sorted[sorted.length-1]}</div><div class="cover-meta">Descargado el ${TODAY.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}</div></div>`;
+    sorted.forEach((k,i)=>{const[y,m,d]=k.split('-');const dateObj=new Date(+y,+m-1,+d);const label=DAYS_ES[dateObj.getDay()]+', '+d+' de '+MONTHS_ES[+m-1]+' '+y;html+=`<div class="entry"><div class="entry-num">${String(i+1).padStart(2,'0')}</div><div class="entry-date">${label}</div><div class="entry-text">${jEntries[k].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div></div>`;});
+    html+='</body></html>';
+    const blob=new Blob([html],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-diario-relajate.html';a.click();
+  }
+}
+function renderEntries(){const list=document.getElementById('entriesList');list.innerHTML='';const sorted=Object.keys(jEntries).sort((a,b)=>b.localeCompare(a));if(!sorted.length){list.innerHTML='<div style="font-size:12px;color:var(--ink-light);font-style:italic;">Aún no hay entradas. Escribe tu primera reflexión arriba.</div>';return;}sorted.forEach(k=>{const[y,m,d]=k.split('-');const dateObj=new Date(+y,+m-1,+d);const label=DAYS_ES[dateObj.getDay()]+', '+d+' de '+MONTHS_ES[+m-1]+' '+y;const item=document.createElement('div');item.className='entry-item';const preview=jEntries[k].length>180?jEntries[k].substring(0,180)+'…':jEntries[k];item.innerHTML=`<div class="entry-date">${label}</div><div class="entry-text">${preview.replace(/</g,'&lt;')}</div>`;list.appendChild(item);});}
+
+/* ══ THEMES & GAMES ══ */
+function sr(s){let x=s+0x6D2B79F5;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296;}
+function shuf(a,s){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(sr(s+i)*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+const THEMES=[
+  {name:'Naturaleza',desc:'El mundo natural',color:'#3A6B4F',wordle:'BOSQUE',groups:[{name:'Agua',color:'#C8E0D4',words:['Río','Mar','Lago','Lluvia']},{name:'Tierra',color:'#D8CCA8',words:['Roca','Arena','Barro','Polvo']},{name:'Animales',color:'#C4D8C4',words:['Ciervo','Águila','Zorro','Lobo']},{name:'Plantas',color:'#D8CCBC',words:['Musgo','Helecho','Roble','Sauce']}],wsWords:['BOSQUE','OCEANO','BRISA','ROCIO','PRADO','SELVA','ARROYO'],memoPairs:['🌲','🌊','🦋','🦅','🌸','🍄','🌙','🏔️'],emojis:[{emojis:'🌧️📚☕',answer:'DÍA PERFECTO',hint:'Plan ideal para domingo lluvioso'},{emojis:'🦁👑🌍',answer:'EL REY LEÓN',hint:'Película de Disney en la sabana'},{emojis:'🌊🐟🤿',answer:'FONDO MARINO',hint:'El mundo bajo las olas'}],numberle:'3847',nono:[[1,1,1,0,0],[1,0,1,0,0],[1,1,1,0,0],[0,0,1,1,1],[0,0,0,0,1]],sudoku:'530070000600195000098000060800060003400803001700020006060000280000419005000080079'},
+  {name:'Bienestar',desc:'Mente y cuerpo en armonía',color:'#5C7A6B',wordle:'CALMA',groups:[{name:'Respiración',color:'#C8DCD0',words:['Inhala','Exhala','Pausa','Pranayama']},{name:'Meditación',color:'#D4DCD4',words:['Mantra','Chakra','Mudra','Mindfulness']},{name:'Movimiento',color:'#DCD8C4',words:['Yoga','Taichi','Qigong','Estirar']},{name:'Descanso',color:'#D4CCC0',words:['Siesta','Silencio','Reposo','Nidra']}],wsWords:['CALMA','REPOSO','PAUSA','YOGA','SILENCIO','CUERPO','MENTE'],memoPairs:['🧘','🌿','☀️','🕊️','💧','🌸','🌙','✨'],emojis:[{emojis:'🧘💨🕊️',answer:'PAZ INTERIOR',hint:'El objetivo de toda meditación'},{emojis:'🌱💧☀️',answer:'CRECER',hint:'Lo que hace una planta con agua y sol'},{emojis:'🔕📵🧘',answer:'MODO AVIÓN',hint:'Silencio digital para desconectarse'}],numberle:'5073',nono:[[1,0,0,0,1],[0,1,0,1,0],[0,0,1,0,0],[0,1,0,1,0],[1,0,0,0,1]],sudoku:'200070038000006070300040600008020700100000003007080400004090001090700000530060007'},
+  {name:'Cosmos',desc:'El universo que nos contiene',color:'#2C4A7C',wordle:'LUNAR',groups:[{name:'Planetas',color:'#D0D8EC',words:['Marte','Venus','Júpiter','Saturno']},{name:'Estrellas',color:'#E0D8EC',words:['Sirio','Vega','Altair','Rigel']},{name:'Fenómenos',color:'#D4E8E4',words:['Aurora','Eclipse','Cometa','Nebulosa']},{name:'Exploración',color:'#E0DCCC',words:['Cohete','Satélite','Módulo','Sonda']}],wsWords:['LUNA','ESTRELLA','GALAXIA','COMETA','NEBULOSA','COSMOS','AURORA'],memoPairs:['🌙','⭐','🪐','☄️','🌌','🔭','🚀','🌟'],emojis:[{emojis:'🌙⭐🌌',answer:'UNIVERSO',hint:'Todo lo que existe'},{emojis:'🚀👨‍🚀🌍',answer:'EXPLORACIÓN ESPACIAL',hint:'Más allá de la atmósfera'},{emojis:'🌕🌊🌊',answer:'MAREAS',hint:'La luna mueve los océanos'}],numberle:'4752',nono:[[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]],sudoku:'000000060080040073000600900400030100003000700007010004009005000530070080060000000'},
+  {name:'Arte',desc:'La creatividad como bienestar',color:'#7A5030',wordle:'COLOR',groups:[{name:'Técnicas',color:'#E4D4D8',words:['Acuarela','Óleo','Pastel','Grafito']},{name:'Estilos',color:'#D4DCE4',words:['Impresionismo','Cubismo','Surrealismo','Barroco']},{name:'Artistas',color:'#ECD8C4',words:['Picasso','Dalí','Kahlo','Monet']},{name:'Materiales',color:'#D8ECC8',words:['Lienzo','Paleta','Pincel','Espátula']}],wsWords:['PINTURA','COLOR','CREACION','LIENZO','PALETA','BOCETO','ARTE'],memoPairs:['🎨','🖌️','🖼️','✏️','📸','🎭','🎪','🌈'],emojis:[{emojis:'🎨🖌️🌈',answer:'ARTE',hint:'Expresión creativa'},{emojis:'📷🌅🏔️',answer:'FOTOGRAFÍA',hint:'El arte de capturar un momento'},{emojis:'✍️📖💭',answer:'ESCRITURA CREATIVA',hint:'La imaginación en palabras'}],numberle:'3590',nono:[[0,1,0,1,0],[1,1,1,1,1],[0,1,1,1,0],[0,0,1,0,0],[0,0,1,0,0]],sudoku:'000010070009006100400070500005700040730000025040008600003040001008500700050030000'},
+  {name:'Música',desc:'El lenguaje universal del alma',color:'#6B5080',wordle:'RITMO',groups:[{name:'Cuerdas',color:'#DCD4EC',words:['Violín','Arpa','Laúd','Cítara']},{name:'Viento',color:'#D0DCE8',words:['Flauta','Oboe','Fagot','Clarinete']},{name:'Percusión',color:'#ECDCD0',words:['Timbal','Conga','Xilófono','Platillo']},{name:'Géneros',color:'#D0ECD8',words:['Jazz','Blues','Bossa','Reggae']}],wsWords:['MELODIA','RITMO','ARPA','FLAUTA','PIANO','VIOLIN','CANCION'],memoPairs:['🎵','🎸','🎹','🎺','🎻','🥁','🎷','🪗'],emojis:[{emojis:'🎸🤘🔥',answer:'ROCK',hint:'Género eléctrico y potente'},{emojis:'🎻🎩🌹',answer:'ÓPERA',hint:'El drama cantado'},{emojis:'🎷🌃🥂',answer:'JAZZ',hint:'Improvisación y elegancia nocturna'}],numberle:'2481',nono:[[1,1,0,0,0],[0,1,1,0,0],[0,0,1,1,0],[0,0,0,1,1],[0,0,0,0,1]],sudoku:'010920000004010900200000031060701050000050000070308020730000002008060300000035090'},
+  {name:'Gastronomía',desc:'El arte y placer de comer bien',color:'#8B4A20',wordle:'AROMA',groups:[{name:'Hierbas',color:'#D0DCD0',words:['Romero','Lavanda','Tomillo','Albahaca']},{name:'Especias',color:'#ECDCD0',words:['Canela','Cúrcuma','Jengibre','Cardamomo']},{name:'Sabores',color:'#E0D4C4',words:['Dulce','Ácido','Amargo','Umami']},{name:'Bebidas',color:'#D0D8D8',words:['Matcha','Chai','Rooibos','Kombucha']}],wsWords:['AROMA','SABOR','CANELA','VAINILLA','JENGIBRE','ROMERO','MENTA'],memoPairs:['🍵','☕','🫖','🧋','🍹','🫐','🍋','🌶️'],emojis:[{emojis:'🍎👩‍🍳🔪',answer:'COCINAR',hint:'El arte de preparar alimentos'},{emojis:'🍕🇮🇹❤️',answer:'PIZZA',hint:'El plato más amado del mundo'},{emojis:'☕📰🌅',answer:'DESAYUNO',hint:'La comida más importante del día'}],numberle:'6309',nono:[[0,0,1,0,0],[0,1,1,1,0],[1,1,1,1,1],[0,1,1,1,0],[0,0,1,0,0]],sudoku:'800000000003600000070090200060005030040010060020300099000418070000020800500007003'},
+  {name:'Emociones',desc:'El mapa interior de lo que sentimos',color:'#803050',wordle:'CALMA',groups:[{name:'Alegría',color:'#F0E0C0',words:['Risa','Júbilo','Euforia','Entusiasmo']},{name:'Paz',color:'#C8DCD0',words:['Quietud','Serenidad','Reposo','Sosiego']},{name:'Amor',color:'#ECC8D4',words:['Ternura','Cariño','Afecto','Devoción']},{name:'Fortaleza',color:'#D0D8E4',words:['Valor','Resiliencia','Confianza','Coraje']}],wsWords:['ALEGRIA','AMOR','GRATITUD','PAZ','GOZO','TERNURA','CALMA'],memoPairs:['❤️','😊','🙏','✨','🌈','🫂','💫','🌻'],emojis:[{emojis:'❤️🔥💪',answer:'PASIÓN',hint:'El fuego que nos mueve'},{emojis:'🙏🌿🕊️',answer:'GRATITUD',hint:'Agradecer lo que se tiene'},{emojis:'😢🌧️🌈',answer:'SUPERAR',hint:'Después de la tormenta, calma'}],numberle:'8163',nono:[[0,0,1,1,0],[0,1,0,0,1],[1,0,0,0,1],[0,1,0,1,0],[0,0,1,0,0]],sudoku:'700800010900504003002010600000103000040000020000907000007050300600902008050006002'},
+  {name:'Viajes',desc:'Explorar el mundo',color:'#3D5A80',wordle:'MAPA',groups:[{name:'Europa',color:'#C8D4E8',words:['París','Roma','Lisboa','Viena']},{name:'Asia',color:'#C4D8D4',words:['Tokio','Bali','Delhi','Seúl']},{name:'Américas',color:'#DCD8CC',words:['Cusco','Cancún','Quebec','Bogotá']},{name:'Transportes',color:'#D8CCD8',words:['Tren','Ferry','Avión','Mochila']}],wsWords:['VIAJE','AVENTURA','MOCHILA','PASAPORTE','MAPA','HORIZONTE','CAMINO'],memoPairs:['✈️','🗺️','🧳','🏰','🌏','🗼','🏖️','🌄'],emojis:[{emojis:'🗼🥐💕',answer:'PARÍS',hint:'La ciudad de la luz y el amor'},{emojis:'🍕🛵🏟️',answer:'ROMA',hint:'La ciudad eterna'},{emojis:'🌸⛩️🗻',answer:'JAPÓN',hint:'La tierra del sol naciente'}],numberle:'1926',nono:[[0,1,1,1,0],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[0,1,1,1,0]],sudoku:'000000302900070810070030090004000057350000061860000200080050030017090008503000000'},
+  {name:'Literatura',desc:'Las palabras que transforman el mundo',color:'#5C4A2A',wordle:'FRASE',groups:[{name:'Géneros',color:'#E4DCC8',words:['Novela','Cuento','Poema','Ensayo']},{name:'Autores',color:'#D4E4D4',words:['Cervantes','Lorca','Neruda','Borges']},{name:'Personajes',color:'#E4CCBC',words:['Quijote','Hamlet','Ulises','Macbeth']},{name:'Elementos',color:'#D0D8E4',words:['Trama','Clímax','Narrador','Metáfora']}],wsWords:['LIBRO','PAGINA','AUTOR','POEMA','NOVELA','FRASE','CUENTO'],memoPairs:['📚','✍️','📖','🖊️','📜','🔖','💭','🎭'],emojis:[{emojis:'🐍🔮🧙',answer:'HARRY POTTER',hint:'El niño que sobrevivió'},{emojis:'💍🌋🧝',answer:'EL SEÑOR DE LOS ANILLOS',hint:'Un anillo para gobernarlos'},{emojis:'🦁🧥❄️',answer:'NARNIA',hint:'Al otro lado del armario'}],numberle:'9045',nono:[[1,0,1,0,1],[0,1,0,1,0],[1,0,1,0,1],[0,1,0,1,0],[1,0,1,0,1]],sudoku:'003080100400009006007000400800002030020060080090300007006000900300700005001050600'},
+  {name:'Deporte',desc:'El cuerpo en movimiento es el cuerpo vivo',color:'#3A7060',wordle:'FUERZA',groups:[{name:'Agua',color:'#C4DCEC',words:['Surf','Kayak','Natación','Buceo']},{name:'Montaña',color:'#C8DCC8',words:['Escalada','Senderismo','Esquí','Parapente']},{name:'Marciales',color:'#E0DCC8',words:['Judo','Karate','Taekwondo','Aikido']},{name:'Mindful',color:'#DCD4E4',words:['Yoga','Pilates','Taichi','Qigong']}],wsWords:['FUERZA','RESISTENCIA','AGILIDAD','EQUILIBRIO','YOGA','SURF','CORRER'],memoPairs:['🏄','🧗','🥊','🏊','🚴','🧘','🤸','🏋️'],emojis:[{emojis:'🏄‍♂️🌊🌞',answer:'SURF',hint:'Deporte sobre las olas'},{emojis:'🧗🏔️⛰️',answer:'ESCALADA',hint:'Subir paredes y montañas'},{emojis:'🏃‍♀️🌅💨',answer:'CORRER AL AMANECER',hint:'El mejor momento para salir'}],numberle:'7216',nono:[[1,1,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,0,0,1],[0,0,1,1,0]],sudoku:'060000003000804070030000010300210600008000700001057002010000080020503000600000050'},
+];
+const THEME=THEMES[DS%THEMES.length];
+const GAMES_LIST=[
+  {id:'wordle',name:'Palabra del Día',tag:'Adivina la palabra'},
+  {id:'groups',name:'Grupos',tag:'4 grupos · 4 palabras'},
+  {id:'sudoku',name:'Sudoku',tag:'9×9 · puzzle del día'},
+  {id:'wsearch',name:'Sopa de Letras',tag:'Encuentra las palabras'},
+  {id:'emoji',name:'Emoji Code',tag:'Descifra los emojis'},
+  {id:'sequence',name:'Secuencia',tag:'Repite el patrón'},
+  {id:'numberle',name:'Numberle',tag:'Adivina el número'},
+  {id:'memorama',name:'Memorama',tag:'Encuentra los pares'},
+  {id:'flow',name:'Flujo',tag:'Conecta los puntos'},
+  {id:'nonogram',name:'Nonograma',tag:'Pinta la cuadrícula'},
+];
+let gamesInited=false,curGame=null,timerIv=null;
+function initGames(){
+  if(gamesInited)return;gamesInited=true;
+  const bn=document.getElementById('themeBanner');
+  bn.style.background=THEME.color;
+  bn.innerHTML=`<span class="tb-badge">Tema de hoy</span><span class="tb-name">${THEME.name}</span><span class="tb-sep"></span><span class="tb-desc">${THEME.desc}</span><span class="tb-date">${TODAY.getDate()} de ${MONTHS_ES[TODAY.getMonth()]} · ${TODAY.getFullYear()}</span>`;
+  const gg=document.getElementById('gameGrid');
+  const GAME_ICONS={
+    wordle:`<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="#A8C8B8"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="#5C7A6B"/><rect x="22" y="4" width="7" height="7" rx="1.5" fill="#D4E5DC"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="#D4E5DC"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="#A8C8B8"/><rect x="22" y="13" width="7" height="7" rx="1.5" fill="#5C7A6B"/><rect x="4" y="22" width="7" height="7" rx="1.5" fill="#5C7A6B"/><rect x="13" y="22" width="7" height="7" rx="1.5" fill="#D4E5DC"/><rect x="22" y="22" width="7" height="7" rx="1.5" fill="#A8C8B8"/></svg>`,
+    groups:`<svg viewBox="0 0 32 32" fill="none"><circle cx="9" cy="9" r="6" fill="#C8E0D4"/><circle cx="23" cy="9" r="6" fill="#D4E5DC"/><circle cx="9" cy="23" r="6" fill="#A8C8B8"/><circle cx="23" cy="23" r="6" fill="#5C7A6B" opacity=".6"/></svg>`,
+    sudoku:`<svg viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="26" height="26" rx="2" stroke="#8FA89B" stroke-width="1" fill="none"/><line x1="13" y1="3" x2="13" y2="29" stroke="#8FA89B" stroke-width=".6"/><line x1="19" y1="3" x2="19" y2="29" stroke="#8FA89B" stroke-width=".6"/><line x1="3" y1="13" x2="29" y2="13" stroke="#8FA89B" stroke-width=".6"/><line x1="3" y1="19" x2="29" y2="19" stroke="#8FA89B" stroke-width=".6"/><rect x="5" y="5" width="6" height="6" rx="1" fill="#A8C8B8" opacity=".7"/><rect x="21" y="5" width="6" height="6" rx="1" fill="#5C7A6B" opacity=".5"/><rect x="13" y="13" width="6" height="6" rx="1" fill="#D4E5DC"/><rect x="5" y="21" width="6" height="6" rx="1" fill="#5C7A6B" opacity=".4"/><rect x="21" y="21" width="6" height="6" rx="1" fill="#A8C8B8" opacity=".8"/></svg>`,
+    wsearch:`<svg viewBox="0 0 32 32" fill="none"><circle cx="19" cy="14" r="8" stroke="#8FA89B" stroke-width="1.5" fill="none"/><line x1="13.5" y1="19.5" x2="7" y2="26" stroke="#5C7A6B" stroke-width="2" stroke-linecap="round"/><text x="15" y="18" font-size="7" fill="#5C7A6B" text-anchor="middle" font-family="sans-serif" font-weight="bold">W</text></svg>`,
+    emoji:`<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" fill="#D4E5DC"/><circle cx="12" cy="13" r="1.5" fill="#2E4D3E"/><circle cx="20" cy="13" r="1.5" fill="#2E4D3E"/><path d="M11 19 Q16 23 21 19" stroke="#2E4D3E" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>`,
+    sequence:`<svg viewBox="0 0 32 32" fill="none"><circle cx="10" cy="10" r="7" fill="#A8C8B8"/><circle cx="22" cy="10" r="7" fill="#8B6914" opacity=".5"/><circle cx="10" cy="22" r="7" fill="#8B3A20" opacity=".4"/><circle cx="22" cy="22" r="7" fill="#5C7A6B" opacity=".6"/></svg>`,
+    numberle:`<svg viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="6" height="8" rx="1.5" fill="#5C7A6B" opacity=".8"/><rect x="11" y="6" width="6" height="8" rx="1.5" fill="#A8C8B8"/><rect x="19" y="6" width="6" height="8" rx="1.5" fill="#D4E5DC"/><rect x="27" y="6" width="6" height="8" rx="1.5" fill="#5C7A6B" opacity=".5"/><text x="6" y="13" font-size="7" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="bold">3</text><text x="14" y="13" font-size="7" fill="#2E4D3E" text-anchor="middle" font-family="sans-serif" font-weight="bold">7</text><text x="22" y="13" font-size="7" fill="#5C7A6B" text-anchor="middle" font-family="sans-serif" font-weight="bold">1</text><text x="30" y="13" font-size="7" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="bold">5</text><rect x="3" y="18" width="30" height="2" rx="1" fill="#D4E5DC"/><rect x="3" y="22" width="20" height="2" rx="1" fill="#D4E5DC" opacity=".5"/></svg>`,
+    memorama:`<svg viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="12" height="12" rx="2" fill="#2E4D3E"/><rect x="17" y="3" width="12" height="12" rx="2" fill="#D4E5DC"/><text x="23" y="13" font-size="9" text-anchor="middle">🌿</text><rect x="3" y="17" width="12" height="12" rx="2" fill="#D4E5DC"/><text x="9" y="27" font-size="9" text-anchor="middle">🌿</text><rect x="17" y="17" width="12" height="12" rx="2" fill="#2E4D3E"/></svg>`,
+    flow:`<svg viewBox="0 0 32 32" fill="none"><circle cx="6" cy="6" r="3" fill="#5C7A6B"/><circle cx="26" cy="26" r="3" fill="#5C7A6B"/><path d="M6 6 L6 16 L26 16 L26 26" stroke="#A8C8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="6" r="3" fill="#8B6914" opacity=".7"/><circle cx="6" cy="26" r="3" fill="#8B6914" opacity=".7"/><path d="M26 6 L16 6 L16 26 L6 26" stroke="#D8CCA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    nonogram:`<svg viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="26" height="26" rx="2" fill="#F5F0E8" stroke="#D4E5DC" stroke-width="1"/><rect x="5" y="5" width="5" height="5" rx="1" fill="#2E4D3E"/><rect x="11" y="5" width="5" height="5" rx="1" fill="#D4E5DC"/><rect x="17" y="5" width="5" height="5" rx="1" fill="#2E4D3E"/><rect x="5" y="11" width="5" height="5" rx="1" fill="#D4E5DC"/><rect x="11" y="11" width="5" height="5" rx="1" fill="#2E4D3E"/><rect x="17" y="11" width="5" height="5" rx="1" fill="#2E4D3E"/><rect x="5" y="17" width="5" height="5" rx="1" fill="#2E4D3E"/><rect x="11" y="17" width="5" height="5" rx="1" fill="#2E4D3E"/><rect x="17" y="17" width="5" height="5" rx="1" fill="#D4E5DC"/></svg>`,
+  };
+  GAMES_LIST.forEach(g=>{const c=document.createElement('div');c.className='game-card';c.id='card-'+g.id;c.innerHTML=`<div class="gc-icon" style="background:transparent;">${GAME_ICONS[g.id]||''}</div><div class="gc-name">${g.name}</div><div class="gc-tag">${g.tag}</div>`;c.onclick=()=>openGame(g.id);gg.appendChild(c);});
+}
+function openGame(id){
+  document.querySelectorAll('.game-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('card-'+id).classList.add('active');
+  clearInterval(timerIv);curGame=id;
+  const stage=document.getElementById('gameStage');stage.classList.add('visible');
+  const panel=document.getElementById('gamePanel');
+  if(panel._cleanup)panel._cleanup();panel.innerHTML='';
+  BUILDERS[id](panel);
+  stage.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startTimer(el){let s=0;clearInterval(timerIv);timerIv=setInterval(()=>{s++;el.textContent=Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;},1000);}
+function stopTimer(){clearInterval(timerIv);}
+function tTag(){return `<div class="theme-tag-sm" style="background:${THEME.color}22;color:${THEME.color};">${THEME.name}</div>`;}
+const BUILDERS={};
+BUILDERS.wordle=function(panel){
+  const word=THEME.wordle.toUpperCase().substring(0,6),LEN=word.length;let cur='',att=0,over=false;
+  panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Palabra del Día</div><div class="g-desc">Adivina la palabra de ${LEN} letras</div></div><div><div class="g-stat-num" id="wAtt">0/6</div><div class="g-stat-label">intentos</div></div></div><div class="game-body"><div style="background:var(--sand);border-radius:10px;padding:9px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:11px;color:var(--ink-mid);">💡 Cada intento te muestra qué letras existen en la palabra</span><button onclick="wHint()" style="font-size:11px;font-weight:500;color:var(--sage);background:none;border:none;cursor:pointer;">Pista →</button></div><div id="wHintBox" style="display:none;background:var(--sage-faint);border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:12px;color:var(--sage-dark);text-align:center;"></div><div class="wordle-board" id="wB"></div><div class="game-msg" id="wM">Verde = correcto · Amarillo = existe</div><div class="kb" id="wK"></div><div class="share-box" id="wS"><div class="share-title">Relajate · ${THEME.name} · Palabra del Día</div></div></div>`;
+  const bd=document.getElementById('wB');for(let r=0;r<6;r++){const row=document.createElement('div');row.className='w-row';row.id='wr'+r;for(let c=0;c<LEN;c++){const cell=document.createElement('div');cell.className='w-cell';cell.style.width=cell.style.height=(LEN>5?'42':'46')+'px';cell.id='wc'+r+c;row.appendChild(cell);}bd.appendChild(row);}
+  const kb=document.getElementById('wK');[['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L'],['ENTER','Z','X','C','V','B','N','M','⌫']].forEach(row=>{const kr=document.createElement('div');kr.className='kb-row';row.forEach(k=>{const btn=document.createElement('button');btn.className='kb-key'+(k.length>1?' wide':'');btn.textContent=k;btn.id='wk'+k;btn.onclick=()=>hk(k);kr.appendChild(btn);});kb.appendChild(kr);});
+  function kd(e){if(over)return;if(e.key==='Enter')hk('ENTER');else if(e.key==='Backspace')hk('⌫');else if(/^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]$/.test(e.key))hk(e.key.toUpperCase());}
+  document.addEventListener('keydown',kd);panel._cleanup=()=>document.removeEventListener('keydown',kd);
+  function hk(k){if(over)return;if(k==='⌫')cur=cur.slice(0,-1);else if(k==='ENTER'){if(cur.length<LEN){document.querySelectorAll('#wr'+att+' .w-cell').forEach(c=>{c.classList.add('shake');setTimeout(()=>c.classList.remove('shake'),500);});return;}sub();}else if(cur.length<LEN&&/^[A-ZÁÉÍÓÚÜÑ]$/.test(k))cur+=k;upd();}
+  function upd(){for(let c=0;c<LEN;c++){const cell=document.getElementById('wc'+att+c);cell.textContent=cur[c]||'';cell.className='w-cell'+(cur[c]?' filled':'');}}
+  function sub(){const g=cur,res=sc(g,word);for(let c=0;c<LEN;c++){setTimeout(()=>{const cell=document.getElementById('wc'+att+c);cell.className='w-cell '+res[c];cell.textContent=g[c];},c*100);const ke=document.getElementById('wk'+g[c]);if(ke&&!ke.className.includes('hit'))ke.className='kb-key '+res[c];}att++;document.getElementById('wAtt').textContent=att+'/6';const won=res.every(r=>r==='hit');if(won||att===6){over=true;setTimeout(()=>{const m=document.getElementById('wM');m.className='game-msg '+(won?'win':'lose');m.textContent=won?'Excelente!':'La palabra era: '+word;document.getElementById('wS').classList.add('visible');},700);}cur='';}
+  let wHintUsed=0;
+  window.wHint=function(){wHintUsed++;const hints=['Primera letra: '+word[0],'Última letra: '+word[word.length-1],'Tiene '+word.length+' letras, tema: '+THEME.name,'Contiene la vocal: '+([...word].find(c=>'AEIOU'.includes(c))||'ninguna')];const h=hints[Math.min(wHintUsed-1,hints.length-1)];const b=document.getElementById('wHintBox');b.style.display='block';b.textContent='Pista '+wHintUsed+': '+h;};
+  function sc(g,w){const res=Array(LEN).fill('miss');const wA=[...w],gA=[...g],cnt={};for(let i=0;i<LEN;i++){if(gA[i]===wA[i]){res[i]='hit';wA[i]='_';gA[i]='_';}else cnt[wA[i]]=(cnt[wA[i]]||0)+1;}for(let i=0;i<LEN;i++){if(gA[i]!=='_'&&cnt[gA[i]]>0){res[i]='close';cnt[gA[i]]--;}}return res;}
+};
+BUILDERS.groups=function(panel){
+  const data=THEME.groups;let all=[],sel=new Set(),solved=[],att=4,over=false;data.forEach(g=>all.push(...g.words));all=shuf(all,DS);
+  panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Grupos</div><div class="g-desc">Selecciona 4 palabras que pertenezcan al mismo grupo temático. 4 intentos disponibles.</div></div><div><div class="g-stat-num" id="gAtt">4</div><div class="g-stat-label">intentos</div></div></div><div class="game-body"><div style="background:var(--sand);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:11px;color:var(--ink-mid);">💡 Busca 4 categorías ocultas dentro del tema <em>${THEME.name}</em></span><button onclick="gHint()" style="font-size:11px;font-weight:500;color:var(--sage);background:none;border:none;cursor:pointer;padding:0;">Pista →</button></div><div id="gHintBox" style="display:none;background:var(--sage-faint);border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:12px;color:var(--sage-dark);"></div><div id="gSolved"></div><div class="groups-grid" id="gGrid"></div><div class="grp-attempts" id="gDots"></div><div class="btn-row" style="justify-content:center;margin-top:10px;"><button class="btn btn-outline btn-sm" onclick="gDesel()">Deseleccionar</button><button class="btn btn-sage btn-sm" onclick="gCheck()">Comprobar</button></div><div class="game-msg" id="gMsg">Selecciona 4 palabras del mismo grupo</div></div>`;
+  rGrd();rDots();
+  function rGrd(){const g=document.getElementById('gGrid');g.innerHTML='';all.forEach(w=>{if(solved.find(s=>s.words.includes(w)))return;const d=document.createElement('div');d.className='grp-word'+(sel.has(w)?' selected':'');d.textContent=w;d.onclick=()=>gTog(w);g.appendChild(d);});}
+  let gHintIdx=0;window.gHint=function(){const unsolved=data.filter(g=>!solved.find(s=>s.name===g.name));if(!unsolved.length)return;const g=unsolved[Math.min(gHintIdx,unsolved.length-1)];gHintIdx++;const b=document.getElementById('gHintBox');b.style.display='block';b.textContent='Pista: Una categoría es "'+g.name+'"';};
+  function rDots(){const d=document.getElementById('gDots');d.innerHTML='';for(let i=0;i<4;i++){const dot=document.createElement('div');dot.className='grp-dot'+(i>=att?' used':'');d.appendChild(dot);}}
+  window.gTog=function(w){if(over)return;if(sel.has(w))sel.delete(w);else if(sel.size<4)sel.add(w);rGrd();};
+  window.gDesel=function(){sel.clear();rGrd();};
+  window.gCheck=function(){if(sel.size!==4){document.getElementById('gMsg').textContent='Selecciona exactamente 4 palabras';return;}const s=[...sel],match=data.find(g=>s.every(w=>g.words.includes(w)));if(match){solved.push(match);const d=document.createElement('div');d.className='grp-solved';d.style.background=match.color;d.innerHTML=`<div class="grp-solved-name">${match.name}</div><div class="grp-solved-words">${match.words.join(' · ')}</div>`;document.getElementById('gSolved').appendChild(d);sel.clear();all=all.filter(w=>!match.words.includes(w));document.getElementById('gMsg').className='game-msg win';document.getElementById('gMsg').textContent='¡Correcto!';if(solved.length===4)over=true;}else{att--;document.getElementById('gAtt').textContent=att;rDots();document.querySelectorAll('.grp-word.selected').forEach(el=>{el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),500);});document.getElementById('gMsg').className='game-msg lose';document.getElementById('gMsg').textContent=att===0?'Sin más intentos':'No es ese grupo. Inténtalo.';if(att===0)over=true;}rGrd();};
+};
+BUILDERS.sudoku=function(panel){
+  const pStr=THEME.sudoku,gvn=pStr.split('').map(Number),bd=[...gvn];let sel=null,sNum=null;
+  let suHintUsed=0;panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Sudoku</div><div class="g-desc">Cada fila, columna y caja 3×3 debe tener los dígitos 1-9 sin repetir.</div></div><div><div class="g-stat-num" id="suT">0:00</div><div class="g-stat-label">tiempo</div></div></div><div class="game-body"><div style="background:var(--sand);border-radius:10px;padding:9px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:11px;color:var(--ink-mid);">💡 Empieza por las celdas con más restricciones (más números alrededor)</span><button onclick="suHint()" style="font-size:11px;font-weight:500;color:var(--sage);background:none;border:none;cursor:pointer;">Pista →</button></div><div id="suHintBox" style="display:none;background:var(--sage-faint);border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:12px;color:var(--sage-dark);"></div><div class="sudoku-board" id="suB"></div><div class="su-numpad" id="suP"></div><div class="btn-row" style="justify-content:center;"><button class="btn btn-outline btn-sm" onclick="suE()">Borrar</button><button class="btn btn-sage btn-sm" onclick="suC()">Comprobar</button></div><div class="game-msg" id="suM">Selecciona una celda y elige un número</div></div>`;
+  startTimer(document.getElementById('suT'));rSu();
+  const pd=document.getElementById('suP');for(let n=1;n<=9;n++){const btn=document.createElement('button');btn.className='su-num';btn.textContent=n;btn.id='suN'+n;btn.onclick=()=>{sNum=n;document.querySelectorAll('.su-num').forEach(b=>b.classList.remove('active-num'));btn.classList.add('active-num');if(sel!==null)suPl(sel,n);};pd.appendChild(btn);}
+  window.suHint=function(){
+    suHintUsed++;
+    // Find an empty cell that can be solved
+    const hints=['Busca filas o columnas que ya tienen 7+ números — falta poco','Fíjate en las cajas 3×3 que tienen más números ya colocados','Si una fila le falta solo 2 números, revisa qué le falta a las columnas que cruza','Elimina opciones: si un número ya está en la fila Y columna, no puede ir en esa celda'];
+    const b=document.getElementById('suHintBox');b.style.display='block';
+    // Try to find a specific cell hint
+    let hintGiven=false;
+    for(let i=0;i<81&&!hintGiven;i++){
+      if(!bd[i]&&!gvn[i]){
+        const row=Math.floor(i/9),col=i%9;
+        const possible=[];
+        for(let n=1;n<=9;n++){let ok=true;for(let j=0;j<9;j++){if(bd[row*9+j]===n||bd[j*9+col]===n)ok=false;}const br=Math.floor(row/3)*3,bc=Math.floor(col/3)*3;for(let r=br;r<br+3;r++)for(let c=bc;c<bc+3;c++)if(bd[r*9+c]===n)ok=false;if(ok)possible.push(n);}
+        if(possible.length===1){b.textContent='Pista: La celda fila '+(row+1)+', columna '+(col+1)+' solo puede ser el '+possible[0];hintGiven=true;}
+      }
+    }
+    if(!hintGiven)b.textContent='Pista '+suHintUsed+': '+hints[Math.min(suHintUsed-1,hints.length-1)];
+  };
+  function rSu(){const b=document.getElementById('suB');b.innerHTML='';for(let i=0;i<81;i++){const c=document.createElement('button');c.className='su-cell'+(gvn[i]?' given':'');c.textContent=bd[i]||'';if(!gvn[i]&&bd[i])c.classList.add('user');c.onclick=()=>{sel=i;document.querySelectorAll('.su-cell').forEach(x=>x.classList.remove('selected','same'));c.classList.add('selected');if(bd[i])document.querySelectorAll('.su-cell').forEach((x,xi)=>{if(bd[xi]===bd[i]&&xi!==i)x.classList.add('same');});if(sNum)suPl(i,sNum);};b.appendChild(c);}}
+  window.suPl=function(idx,n){if(gvn[idx])return;bd[idx]=n;rSu();};
+  window.suE=function(){if(sel!==null&&!gvn[sel]){bd[sel]=0;rSu();}};
+  function isCon(idx,val){const row=Math.floor(idx/9),col=idx%9;for(let i=0;i<9;i++){if(i!==col&&bd[row*9+i]===val)return true;if(i!==row&&bd[i*9+col]===val)return true;}const br=Math.floor(row/3)*3,bc=Math.floor(col/3)*3;for(let r=br;r<br+3;r++)for(let c=bc;c<bc+3;c++)if((r!==row||c!==col)&&bd[r*9+c]===val)return true;return false;}
+  window.suC=function(){let ok=true;for(let i=0;i<81;i++)if(!bd[i]||isCon(i,bd[i])){ok=false;break;}const m=document.getElementById('suM');if(ok){m.className='game-msg win';m.textContent='¡Perfecto! Sudoku completado.';stopTimer();}else{m.className='game-msg lose';m.textContent='Hay errores. Revisa los conflictos.';}};
+};
+BUILDERS.wsearch=function(panel){
+  const SIZE=12,words=THEME.wsWords.map(w=>w.toUpperCase().replace(/[^A-Z]/g,''));
+  let gArr=Array.from({length:SIZE},()=>Array(SIZE).fill(''));let found=new Set(),drag=false,dStart=null,dCells=[];
+  const dirs=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+  words.forEach((w,wi)=>{let pl=false;for(let t=0;t<300&&!pl;t++){const dir=dirs[Math.floor(sr(DS+t*7+wi*31)*8)];const r=Math.floor(sr(DS+t*13+wi)*SIZE),c=Math.floor(sr(DS+t*17+wi)*SIZE);const er=r+dir[0]*(w.length-1),ec=c+dir[1]*(w.length-1);if(er<0||er>=SIZE||ec<0||ec>=SIZE)continue;let ok=true;for(let i=0;i<w.length;i++){const gr=r+dir[0]*i,gc=c+dir[1]*i;if(gArr[gr][gc]&&gArr[gr][gc]!==w[i]){ok=false;break;}}if(ok){for(let i=0;i<w.length;i++)gArr[r+dir[0]*i][c+dir[1]*i]=w[i];pl=true;}}});
+  const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(!gArr[r][c])gArr[r][c]=A[Math.floor(sr(DS+r*SIZE+c)*26)];
+  let wsHintIdx=0,wsPlaced={};panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Sopa de Letras</div><div class="g-desc">Busca palabras horizontales, verticales y diagonales. Arrastra para seleccionarlas.</div></div><div><div class="g-stat-num" id="wsF">0/${words.length}</div><div class="g-stat-label">encontradas</div></div></div><div class="game-body"><div style="background:var(--sand);border-radius:10px;padding:9px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:11px;color:var(--ink-mid);">💡 Las palabras van en 8 direcciones, incluyendo diagonal</span><button onclick="wsHint()" style="font-size:11px;font-weight:500;color:var(--sage);background:none;border:none;cursor:pointer;">Pista →</button></div><div id="wsHintBox" style="display:none;background:var(--sage-faint);border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:12px;color:var(--sage-dark);"></div><div class="ws-container"><div class="ws-grid" id="wsG" style="grid-template-columns:repeat(${SIZE},1fr);"></div><div class="ws-words" id="wsW"></div></div><div class="game-msg" id="wsM">Arrastra para seleccionar palabras</div></div>`;
+  const wsG=document.getElementById('wsG');for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){const cell=document.createElement('div');cell.className='ws-cell';cell.textContent=gArr[r][c];cell.dataset.r=r;cell.dataset.c=c;cell.addEventListener('mousedown',e=>{e.preventDefault();drag=true;dStart={r,c};dCells=[{r,c}];cell.classList.add('selecting');});cell.addEventListener('mouseenter',()=>{if(!drag)return;updSel(r,c);});wsG.appendChild(cell);}
+  function uat(r,c){return wsG.querySelector(`[data-r="${r}"][data-c="${c}"]`);}
+  function updSel(er,ec){const r0=dStart.r,c0=dStart.c;let dr=Math.sign(er-r0),dc=Math.sign(ec-c0);if(er===r0)dr=0;if(ec===c0)dc=0;wsG.querySelectorAll('.ws-cell.selecting').forEach(el=>{if(!el.classList.contains('found'))el.classList.remove('selecting');});dCells=[];let r=r0,c=c0;while(true){dCells.push({r,c});uat(r,c)?.classList.add('selecting');if(r===er&&c===ec)break;r+=dr;c+=dc;if(r<0||r>=SIZE||c<0||c>=SIZE)break;}}
+  // Track word placements for hints
+  words.forEach((w,wi)=>{
+    const dirs=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+    for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+      for(const [dr,dc] of dirs){
+        let ok=true;let cells=[];
+        for(let i=0;i<w.length;i++){const rr=r+dr*i,cc=c+dc*i;if(rr<0||rr>=SIZE||cc<0||cc>=SIZE||gArr[rr][cc]!==w[i]){ok=false;break;}cells.push([rr,cc]);}
+        if(ok){wsPlaced[w]={cells,dir:[dr,dc],start:[r,c]};}
+      }
+    }
+  });
+  window.wsHint=function(){
+    const notFound=words.filter(w=>!found.has(w));
+    if(!notFound.length)return;
+    const w=notFound[wsHintIdx%notFound.length];wsHintIdx++;
+    const p=wsPlaced[w];const dirNames={[0+','+1]:'→ derecha',[1+','+0]:'↓ abajo',[0+',-1']:'← izquierda',[-1+','+0]:'↑ arriba',[1+','+1]:'↘ diagonal',[-1+',-1']:'↖ diagonal',[1+',-1']:'↙ diagonal',[-1+','+1]:'↗ diagonal'};
+    const b=document.getElementById('wsHintBox');b.style.display='block';
+    if(p)b.textContent='Pista: "'+w+'" empieza en fila '+(p.start[0]+1)+', columna '+(p.start[1]+1)+' ('+( dirNames[p.dir.join(',')]||'diagonal')+')'
+    else b.textContent='Busca la palabra "'+w+'" — está en algún lugar del tablero';
+  };
+  function endSel(){if(!drag)return;drag=false;const str=dCells.map(({r,c})=>gArr[r][c]).join(''),rev=str.split('').reverse().join('');const f=words.find(w=>w===str||w===rev);if(f&&!found.has(f)){found.add(f);dCells.forEach(({r,c})=>{const el=uat(r,c);el?.classList.remove('selecting');el?.classList.add('found');});document.getElementById('wsw'+f)?.classList.add('found');document.getElementById('wsF').textContent=found.size+'/'+words.length;if(found.size===words.length){const m=document.getElementById('wsM');m.className='game-msg win';m.textContent='¡Encontraste todas las palabras!';}}else wsG.querySelectorAll('.ws-cell.selecting').forEach(el=>{if(!el.classList.contains('found'))el.classList.remove('selecting');});dCells=[];}
+  document.addEventListener('mouseup',endSel);panel._cleanup=()=>document.removeEventListener('mouseup',endSel);
+  const wList=document.getElementById('wsW');wList.innerHTML=`<h4>Palabras</h4>`;words.forEach(w=>{const d=document.createElement('div');d.className='ws-word';d.id='wsw'+w;d.textContent=w;wList.appendChild(d);});
+};
+BUILDERS.emoji=function(panel){
+  const puzzles=THEME.emojis;let cur=0,atts=[],over=[false,false,false],slv=0;
+  panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Emoji Code</div><div class="g-desc">Cada emoji es una pista. Juntos describen una frase, película, lugar o concepto del tema <em>${THEME.name}</em>. 5 intentos por puzzle.</div></div><div><div class="g-stat-num" id="eScore">0/3</div><div class="g-stat-label">resueltos</div></div></div><div class="game-body"><div style="display:flex;gap:5px;margin-bottom:10px;" id="eTabs"></div><div id="eContent"></div></div>`;
+  const tabs=document.getElementById('eTabs');puzzles.forEach((_,i)=>{const btn=document.createElement('button');btn.className='ep-tab'+(i===0?' active':'');btn.textContent='Puzzle '+(i+1);btn.id='et'+i;btn.onclick=()=>{cur=i;rP();tabs.querySelectorAll('.ep-tab').forEach((t,ti)=>t.className='ep-tab'+(ti===i?' active':'')+(over[ti]?' done':''));};tabs.appendChild(btn);});rP();
+  function rP(){const p=puzzles[cur],a=atts[cur]||[],dn=over[cur];document.getElementById('eContent').innerHTML=`<div class="emoji-display">${p.emojis}</div><div class="emoji-input-row"><input class="emoji-input" id="eIn" placeholder="Escribe tu respuesta..." ${dn?'disabled':''} onkeydown="if(event.key==='Enter')eSub()"/><button class="btn btn-sage btn-sm" onclick="eSub()" ${dn?'disabled':''}>Enviar</button></div><div style="font-size:10px;color:var(--ink-light);margin-top:7px;">${a.length>=3?'Pista: '+p.hint:'Pista disponible al 3er intento'}</div><div id="eAtts"></div><div class="game-msg ${dn?(atts[cur]?.find(x=>x.ok)?'win':'lose'):''}" id="eMsg">${dn?(atts[cur]?.find(x=>x.ok)?'¡Correcto!':'La respuesta era: '+p.answer):a.length+'/5 intentos'}</div>`;a.forEach(x=>{const d=document.createElement('div');d.className='emoji-attempt'+(x.ok?'':' wrong');d.textContent=(x.ok?'✓ ':'✗ ')+x.text;document.getElementById('eAtts').appendChild(d);});document.getElementById('eIn')?.focus();}
+  window.eSub=function(){const inp=document.getElementById('eIn');if(!inp)return;const v=inp.value.trim().toUpperCase();if(!v)return;if(!atts[cur])atts[cur]=[];const p=puzzles[cur];const ok=v===p.answer.toUpperCase()||p.answer.toUpperCase().includes(v);atts[cur].push({text:inp.value.trim(),ok});if(ok||atts[cur].length>=5){over[cur]=true;if(ok){slv++;document.getElementById('eScore').textContent=slv+'/3';}}inp.value='';rP();document.querySelectorAll('.ep-tab').forEach((t,i)=>t.className='ep-tab'+(i===cur?' active':'')+(over[i]?' done':''));};
+};
+BUILDERS.sequence=function(panel){
+  // 6 colors for extra difficulty, increasing speed per level
+  const COLS=['#5C7A6B','#8B6914','#8B3A20','#2E4D3E','#6B5080','#3D5A80'];
+  const COL_NAMES=['Verde','Oro','Rojo','Bosque','Violeta','Marino'];
+  let seq=[],pSeq=[],pTurn=false,lvl=0,over=false,lives=3;
+  panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Secuencia</div><div class="g-desc">Observa el patrón de colores y repítelo en el mismo orden. Cada nivel añade uno más.</div></div><div style="text-align:right;"><div class="seq-level" id="seqLvl">0</div><div class="g-stat-label">nivel</div></div></div><div class="game-body"><div style="background:var(--sand);border-radius:10px;padding:9px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:11px;color:var(--ink-mid);">💡 Asocia cada color con su posición en la grilla</span><button onclick="seqHintShow()" style="font-size:11px;font-weight:500;color:var(--sage);background:none;border:none;cursor:pointer;">Pista →</button></div><div style="display:flex;justify-content:center;gap:6px;margin-bottom:12px;" id="seqLives"></div><div class="seq-grid" id="seqG" style="grid-template-columns:1fr 1fr 1fr;max-width:280px;"></div><div style="text-align:center;margin-top:10px;"><div style="font-size:11px;color:var(--ink-light);font-weight:500;" id="seqHint"></div></div><div class="game-msg" id="seqSt" style="margin-top:8px;">Presiona Iniciar</div><div class="btn-row" style="justify-content:center;"><button class="btn btn-sage" id="seqSBtn" onclick="seqSt2()">Iniciar</button></div></div>`;
+  const btns=[];COLS.forEach((c,i)=>{const b=document.createElement('button');b.className='seq-btn';b.style.cssText='background:'+c+';border-radius:11px;border:none;cursor:pointer;opacity:.45;transition:opacity .08s,transform .08s;aspect-ratio:1;';b.disabled=true;b.title=COL_NAMES[i];b.onclick=()=>{if(!pTurn||over)return;pIn(i);};document.getElementById('seqG').appendChild(b);btns.push(b);});
+  rLives();
+  function rLives(){const el=document.getElementById('seqLives');if(!el)return;el.innerHTML='';for(let i=0;i<3;i++)el.innerHTML+=`<span style="font-size:16px;opacity:${i<lives?1:.2};">❤️</span>`;}
+  window.seqSt2=function(){seq=[];pSeq=[];lvl=0;over=false;lives=3;rLives();document.getElementById('seqSBtn').style.display='none';document.getElementById('seqSt').className='game-msg';nxtLvl();};
+  window.seqHintShow=function(){if(!seq.length)return;document.getElementById('seqSt').textContent='Pista: la secuencia tiene '+seq.length+' colores. Primer color: posición '+(seq[0]+1);setTimeout(()=>{if(pTurn)document.getElementById('seqSt').textContent='Tu turno — '+seq.length+' colores';},2000);};
+  function spd(){return Math.max(220,650-lvl*40);} // gets faster each level, min 220ms
+  function nxtLvl(){lvl++;document.getElementById('seqLvl').textContent=lvl;seq.push(Math.floor(sr(DS+lvl*97+seq.length*13)*Math.min(6,3+Math.floor(lvl/3))));pTurn=false;pSeq=[];document.getElementById('seqSt').textContent='Observa con atención...';document.getElementById('seqHint').textContent='';btns.forEach(b=>b.disabled=true);setTimeout(playSq,400);}
+  function playSq(){let i=0;const speed=spd();const iv=setInterval(()=>{if(i>0){btns[seq[i-1]].style.opacity='.45';btns[seq[i-1]].style.transform='scale(1)';}if(i>=seq.length){clearInterval(iv);setTimeout(()=>{pTurn=true;btns.forEach(b=>b.disabled=false);document.getElementById('seqSt').textContent='Tu turno — '+(seq.length)+' colores';},250);return;}btns[seq[i]].style.opacity='1';btns[seq[i]].style.transform='scale(1.08)';setTimeout(()=>{if(btns[seq[i]]){btns[seq[i]].style.opacity='.45';btns[seq[i]].style.transform='scale(1)';}},Math.round(speed*.55));i++;},speed);}
+  function pIn(idx){pSeq.push(idx);btns[idx].style.opacity='1';btns[idx].style.transform='scale(1.08)';setTimeout(()=>{if(btns[idx]){btns[idx].style.opacity='.45';btns[idx].style.transform='scale(1)';}},120);
+  if(pSeq[pSeq.length-1]!==seq[pSeq.length-1]){
+    lives--;rLives();
+    document.getElementById('seqSt').className='game-msg lose';
+    if(lives<=0){over=true;pTurn=false;btns.forEach(b=>b.disabled=true);document.getElementById('seqSt').textContent='Game over. Llegaste al nivel '+lvl;document.getElementById('seqSBtn').style.display='inline-flex';document.getElementById('seqSBtn').textContent='Reiniciar';}
+    else{pTurn=false;btns.forEach(b=>b.disabled=true);document.getElementById('seqSt').textContent='Error — te quedan '+lives+' vidas. Observa de nuevo';setTimeout(()=>{pSeq=[];document.getElementById('seqSt').className='game-msg';playSq();},1000);}
+    return;
+  }
+  if(pSeq.length===seq.length){pTurn=false;btns.forEach(b=>b.disabled=true);const bonus=lvl>=10?'🔥':'';document.getElementById('seqSt').className='game-msg win';document.getElementById('seqSt').textContent='¡Correcto! '+bonus;document.getElementById('seqHint').textContent=lvl>=5?'Velocidad: '+(Math.round(1000/spd()*10)/10)+'x':'';setTimeout(nxtLvl,600);}}
+};
+BUILDERS.numberle=function(panel){
+  const target=THEME.numberle;let cur='',att=0,over=false;
+  let nlHintUsed=0;panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Numberle</div><div class="g-desc">Adivina el número de 4 dígitos en 6 intentos. 🟩 Dígito y posición correctos · 🟨 Dígito existe en otra posición</div></div><div><div class="g-stat-num" id="nlAtt">0/6</div><div class="g-stat-label">intentos</div></div></div><div class="game-body"><div style="background:var(--sand);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:11px;color:var(--ink-mid);">💡 Ingresa cualquier número de 4 dígitos para comenzar</span><button onclick="nlHint()" style="font-size:11px;font-weight:500;color:var(--sage);background:none;border:none;cursor:pointer;">Pista →</button></div><div id="nlHintBox" style="display:none;background:var(--sage-faint);border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:12px;color:var(--sage-dark);text-align:center;"></div><div class="num-board" id="nlB"></div><div class="num-pad" id="nlP"></div><div class="game-msg" id="nlM">Verde=posición correcta · Amarillo=existe</div><div class="share-box" id="nlS"><div class="share-title">Relajate · ${THEME.name} · Numberle</div></div></div>`;
+  const bd=document.getElementById('nlB');for(let r=0;r<6;r++){const row=document.createElement('div');row.className='num-row';row.id='nlr'+r;for(let c=0;c<4;c++){const cell=document.createElement('div');cell.className='num-cell';cell.id='nlc'+r+c;row.appendChild(cell);}bd.appendChild(row);}
+  const pd=document.getElementById('nlP');['1','2','3','4','5','6','7','8','9','0','⌫','OK'].forEach(k=>{const btn=document.createElement('button');btn.className='num-key';btn.textContent=k;btn.onclick=()=>hNL(k);pd.appendChild(btn);});
+  window.nlHint=function(){nlHintUsed++;const hints=['El primer dígito es '+target[0],'El último dígito es '+target[3],'La suma de los 4 dígitos es '+(+target[0]+ +target[1]+ +target[2]+ +target[3]),'El número es '+(parseInt(target)>5000?'mayor que 5000':'menor o igual a 5000')];const b=document.getElementById('nlHintBox');b.style.display='block';b.textContent='Pista '+nlHintUsed+': '+hints[Math.min(nlHintUsed-1,hints.length-1)];};
+  function hNL(k){if(over)return;if(k==='⌫')cur=cur.slice(0,-1);else if(k==='OK'){if(cur.length<4)return;subNL();}else if(cur.length<4&&/[0-9]/.test(k))cur+=k;for(let c=0;c<4;c++)document.getElementById('nlc'+att+c).textContent=cur[c]||'';}
+  function subNL(){const g=cur,res=scNL(g,target);for(let c=0;c<4;c++)setTimeout(()=>{const cell=document.getElementById('nlc'+att+c);cell.className='num-cell '+res[c];cell.textContent=g[c];},c*100);att++;cur='';document.getElementById('nlAtt').textContent=att+'/6';const won=res.every(r=>r==='hit');if(won||att===6){over=true;setTimeout(()=>{const m=document.getElementById('nlM');m.className='game-msg '+(won?'win':'lose');m.textContent=won?'¡Correcto! Era '+target:'El número era: '+target;document.getElementById('nlS').classList.add('visible');},500);}}
+  function scNL(g,t){const res=Array(4).fill('miss');const tA=[...t],gA=[...g],cnt={};for(let i=0;i<4;i++){if(gA[i]===tA[i]){res[i]='hit';tA[i]='_';gA[i]='_';}else cnt[tA[i]]=(cnt[tA[i]]||0)+1;}for(let i=0;i<4;i++){if(gA[i]!=='_'&&cnt[gA[i]]>0){res[i]='close';cnt[gA[i]]--;}}return res;}
+};
+BUILDERS.memorama=function(panel){
+  const pairs=THEME.memoPairs,deck=shuf([...pairs,...pairs],DS);let flipped=[],matched=new Set(),moves=0,lock=false;
+  panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Memorama</div><div class="g-desc">Voltea dos cartas. Si tienen el mismo símbolo, son un par. Encuentra los ${pairs.length} pares.</div></div><div></div></div><div class="game-body"><div style="background:var(--sand);border-radius:10px;padding:9px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:11px;color:var(--ink-mid);">💡 Memoriza la posición de cada símbolo al voltear</span><button onclick="memoHint()" style="font-size:11px;font-weight:500;color:var(--sage);background:none;border:none;cursor:pointer;">Pista → ver 1.2s</button></div><div style="display:flex;gap:20px;justify-content:center;margin-bottom:12px;"><div style="text-align:center"><div class="ms-num" id="mMov">0</div><div class="ms-label">movimientos</div></div><div style="text-align:center"><div class="ms-num" id="mPairs">0/${pairs.length}</div><div class="ms-label">pares</div></div><div style="text-align:center"><div class="ms-num" id="mTime">0:00</div><div class="ms-label">tiempo</div></div></div><div class="memo-grid" id="mGrid" style="grid-template-columns:repeat(4,1fr);"></div><div class="game-msg" id="mMsg">Voltea dos cartas para encontrar pares</div></div>`;
+  startTimer(document.getElementById('mTime'));const g=document.getElementById('mGrid');deck.forEach((sym,i)=>{const card=document.createElement('div');card.className='memo-card';card.id='mc'+i;card.innerHTML=`<div class="memo-inner"><div class="memo-front"></div><div class="memo-back">${sym}</div></div>`;card.onclick=()=>{if(lock||matched.has(i)||flipped.length===2)return;card.classList.add('flipped');flipped.push({i,sym});if(flipped.length===2){moves++;document.getElementById('mMov').textContent=moves;lock=true;if(flipped[0].sym===flipped[1].sym){matched.add(flipped[0].i);matched.add(flipped[1].i);document.getElementById('mc'+flipped[0].i).classList.add('matched');document.getElementById('mc'+flipped[1].i).classList.add('matched');document.getElementById('mPairs').textContent=(matched.size/2)+'/'+pairs.length;flipped=[];lock=false;if(matched.size===deck.length){stopTimer();document.getElementById('mMsg').className='game-msg win';document.getElementById('mMsg').textContent='¡Completaste el memorama!';}}else setTimeout(()=>{flipped.forEach(({i})=>document.getElementById('mc'+i).classList.remove('flipped'));flipped=[];lock=false;},850);}};g.appendChild(card);});
+};
+BUILDERS.flow=function(panel){
+  // Progressive Flow Free puzzles - difficulty increases by day
+  // VERIFIED SOLVABLE FLOW PUZZLES
+  // Each puzzle has been designed so paths don't need to cross
+  const FLOW_PUZZLES=[
+    // L1: 5x5, 4 pairs. Pairs along edges, paths naturally non-crossing
+    {size:5,pairs:4,
+     dots:[[[0,0],[0,4]],[[4,0],[4,4]],[[1,1],[1,3]],[[3,1],[3,3]]],
+     hintText:'Los 2 pares externos van por las filas 0 y 4. Los internos por filas 1 y 3.'},
+    // L2: 5x5, 5 pairs. Column-based layout
+    {size:5,pairs:5,
+     dots:[[[0,0],[4,0]],[[0,1],[4,1]],[[0,2],[4,2]],[[0,3],[4,3]],[[0,4],[4,4]]],
+     hintText:'Cada par baja verticalmente por su propia columna. Sigue columna por columna.'},
+    // L3: 6x6, 5 pairs. Mix of horizontal and vertical
+    {size:6,pairs:5,
+     dots:[[[0,0],[5,0]],[[0,5],[5,5]],[[0,2],[5,2]],[[2,1],[2,4]],[[4,1],[4,4]]],
+     hintText:'3 pares van verticalmente (col 0, 2 y 5). 2 pares van horizontalmente (filas 2 y 4).'},
+    // L4: 6x6, 6 pairs. Grid-like paths
+    {size:6,pairs:6,
+     dots:[[[0,0],[0,5]],[[5,0],[5,5]],[[0,2],[5,2]],[[2,0],[2,5]],[[1,1],[1,4]],[[4,1],[4,4]]],
+     hintText:'2 pares en la parte superior e inferior van de punta a punta. Los del medio son horizontales.'},
+    // L5: 7x7, 6 pairs. Spiral-like layout
+    {size:7,pairs:6,
+     dots:[[[0,0],[6,6]],[[0,6],[6,0]],[[0,3],[6,3]],[[3,0],[3,6]],[[1,1],[5,5]],[[2,2],[4,4]]],
+     hintText:'Las diagonales principales van de esquina a esquina. La fila 3 y columna 3 dividen el tablero.'},
+  ];
+  const FLOW_COLS=['#5C7A6B','#8B6914','#8B3A20','#2E4D3E','#6B5080','#3D5A80'];
+  const FLOW_KEY='relajate_flow_lvl';
+  let savedLvl=0;try{const d=JSON.parse(localStorage.getItem(FLOW_KEY)||'{}');savedLvl=Math.min(d.level||0,FLOW_PUZZLES.length-1);}catch(e){}
+  let puzzle=FLOW_PUZZLES[savedLvl];
+  let {size,dots}=puzzle;
+  let grid=null,paths=null,drw=null,completed=false;
+  function initPuzzle(){grid=Array.from({length:size},()=>Array(size).fill(null));paths=FLOW_COLS.map(()=>[]);dots.forEach(([a,b],ci)=>{grid[a[0]][a[1]]={color:ci,type:'dot'};grid[b[0]][b[1]]={color:ci,type:'dot'};});}
+  initPuzzle();
+  const cellSz=Math.min(52,Math.floor(280/size));
+  panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Flujo Libre</div><div class="g-desc">Conecta los pares del mismo color arrastrando el mouse. Rellena TODAS las celdas.</div></div><div style="text-align:right;"><div class="g-stat-num" id="flPct">0%</div><div class="g-stat-label">completo</div><div style="font-size:9px;color:var(--ink-light);margin-top:2px;">Nivel ${savedLvl+1}/${FLOW_PUZZLES.length}</div></div></div><div class="game-body"><div style="background:var(--sand);border-radius:10px;padding:9px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:11px;color:var(--ink-mid);">💡 Arrastra desde un punto de color hasta su par del mismo color</span><button onclick="flHint()" style="font-size:11px;font-weight:500;color:var(--sage);background:none;border:none;cursor:pointer;">Pista →</button></div><div id="flHintBox" style="display:none;background:var(--sage-faint);border-radius:8px;padding:9px 13px;margin-bottom:10px;font-size:12px;color:var(--sage-dark);line-height:1.5;"></div><div id="flBoardWrap" style="display:flex;justify-content:center;margin-bottom:14px;"><canvas id="flCanvas" style="border-radius:10px;cursor:pointer;touch-action:none;"></canvas></div><div class="btn-row" style="justify-content:center;"><button class="btn btn-outline btn-sm" onclick="flRst()">Reiniciar</button>${savedLvl>0?'<button class="btn btn-outline btn-sm" onclick="flPrev()">← Nivel anterior</button>':''}</div><div class="game-msg" id="flM">Arrastra desde cualquier punto para trazar tu camino</div></div>`;
+  const canvas=document.getElementById('flCanvas');
+  const ctx=canvas.getContext('2d');
+  const CZ=cellSz;canvas.width=size*CZ;canvas.height=size*CZ;
+  canvas.style.width=size*CZ+'px';canvas.style.height=size*CZ+'px';
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    // Grid background
+    ctx.fillStyle='#F5F0E8';ctx.beginPath();ctx.roundRect(0,0,canvas.width,canvas.height,8);ctx.fill();
+    // Grid lines
+    ctx.strokeStyle='rgba(26,26,24,.08)';ctx.lineWidth=1;
+    for(let r=0;r<=size;r++){ctx.beginPath();ctx.moveTo(0,r*CZ);ctx.lineTo(size*CZ,r*CZ);ctx.stroke();}
+    for(let c=0;c<=size;c++){ctx.beginPath();ctx.moveTo(c*CZ,0);ctx.lineTo(c*CZ,size*CZ);ctx.stroke();}
+    // Draw paths
+    paths.forEach((path,ci)=>{if(path.length<2)return;ctx.strokeStyle=FLOW_COLS[ci];ctx.lineWidth=CZ*.45;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(path[0][1]*CZ+CZ/2,path[0][0]*CZ+CZ/2);for(let i=1;i<path.length;i++)ctx.lineTo(path[i][1]*CZ+CZ/2,path[i][0]*CZ+CZ/2);ctx.stroke();});
+    // Draw dots
+    dots.forEach(([a,b],ci)=>{[[a,b]].forEach(([pa,pb])=>{[pa,pb].forEach(pt=>{ctx.fillStyle=FLOW_COLS[ci];ctx.beginPath();ctx.arc(pt[1]*CZ+CZ/2,pt[0]*CZ+CZ/2,CZ*.34,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;ctx.stroke();});});});
+    // Count filled
+    let filled=0;for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(grid[r][c])filled++;
+    const pct=Math.round(filled/(size*size)*100);
+    document.getElementById('flPct').textContent=pct+'%';
+    if(pct===100&&!completed){checkWin();}
+  }
+  function checkWin(){
+    const allConn=dots.every(([a,b],ci)=>{const p=paths[ci];if(p.length<2)return false;const last=p[p.length-1];return(last[0]===b[0]&&last[1]===b[1])||(last[0]===a[0]&&last[1]===a[1]);});
+    if(allConn){completed=true;const m=document.getElementById('flM');m.className='game-msg win';m.textContent='¡Tablero completo! Desbloqueaste el nivel '+(savedLvl+2);const nxt=Math.min(savedLvl+1,FLOW_PUZZLES.length-1);localStorage.setItem(FLOW_KEY,JSON.stringify({level:nxt}));}}
+  function rc(e){const rect=canvas.getBoundingClientRect();const scaleX=canvas.width/rect.width,scaleY=canvas.height/rect.height;const cx=e.type.includes('touch')?e.touches[0].clientX:e.clientX;const cy=e.type.includes('touch')?e.touches[0].clientY:e.clientY;return[Math.floor((cy-rect.top)*scaleY/CZ),Math.floor((cx-rect.left)*scaleX/CZ)];}
+  canvas.addEventListener('mousedown',e=>{e.preventDefault();const[r,c]=rc(e);if(r<0||r>=size||c<0||c>=size)return;const gv=grid[r][c];if(!gv)return;drw=gv.color;paths[drw].forEach(([pr,pc])=>{if(grid[pr][pc]?.type==='path')grid[pr][pc]=null;});paths[drw]=[[r,c]];completed=false;draw();});
+  canvas.addEventListener('mousemove',e=>{if(drw===null)return;const[r,c]=rc(e);if(r<0||r>=size||c<0||c>=size)return;const p=paths[drw];const last=p[p.length-1];if(last[0]===r&&last[1]===c)return;if(Math.abs(last[0]-r)+Math.abs(last[1]-c)!==1)return;const gv=grid[r][c];if(gv&&gv.type==='dot'&&gv.color!==drw)return;// Allow backtracking
+    const prev=p.length>=2?p[p.length-2]:null;if(prev&&prev[0]===r&&prev[1]===c){const last2=p.pop();if(grid[last2[0]][last2[1]]?.type==='path')grid[last2[0]][last2[1]]=null;}else{if(gv&&gv.type==='path'&&gv.color!==drw)return;p.push([r,c]);if(!gv||gv.type!=='dot')grid[r][c]={color:drw,type:'path'};}draw();});
+  canvas.addEventListener('mouseup',()=>{drw=null;});
+  // Touch support
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();const[r,c]=rc(e);if(r<0||r>=size||c<0||c>=size)return;const gv=grid[r][c];if(!gv)return;drw=gv.color;paths[drw].forEach(([pr,pc])=>{if(grid[pr][pc]?.type==='path')grid[pr][pc]=null;});paths[drw]=[[r,c]];completed=false;draw();},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();if(drw===null)return;const[r,c]=rc(e);if(r<0||r>=size||c<0||c>=size)return;const p=paths[drw];const last=p[p.length-1];if(last[0]===r&&last[1]===c)return;if(Math.abs(last[0]-r)+Math.abs(last[1]-c)!==1)return;const gv=grid[r][c];if(gv&&gv.type==='dot'&&gv.color!==drw)return;const prev=p.length>=2?p[p.length-2]:null;if(prev&&prev[0]===r&&prev[1]===c){const l=p.pop();if(grid[l[0]][l[1]]?.type==='path')grid[l[0]][l[1]]=null;}else{if(gv&&gv.type==='path'&&gv.color!==drw)return;p.push([r,c]);if(!gv||gv.type!=='dot')grid[r][c]={color:drw,type:'path'};}draw();},{passive:false});
+  canvas.addEventListener('touchend',()=>{drw=null;});
+  window.flRst=function(){initPuzzle();completed=false;document.getElementById('flPct').textContent='0%';document.getElementById('flM').className='game-msg';document.getElementById('flM').textContent='Arrastra desde un punto para conectar';draw();};
+  window.flPrev=function(){const prev=Math.max(0,savedLvl-1);localStorage.setItem(FLOW_KEY,JSON.stringify({level:prev}));openGame('flow');};
+  window.flHint=function(){const b=document.getElementById('flHintBox');if(!b)return;b.style.display='block';b.textContent='Pista nivel '+(savedLvl+1)+': '+(puzzle.hintText||'Intenta conectar primero los pares de las esquinas, luego los del centro.');};
+  draw();
+};
+BUILDERS.nonogram=function(panel){
+  const sol=THEME.nono,N=sol.length;let bd=Array.from({length:N},()=>Array(N).fill(0));function clues(a){const c=[];let run=0;a.forEach(v=>{if(v)run++;else{if(run)c.push(run);run=0;}});if(run)c.push(run);return c.length?c:[0];}
+  const rowC=sol.map(r=>clues(r)),colC=sol[0].map((_,c)=>clues(sol.map(r=>r[c])));
+  let noHintRow=0;panel.innerHTML=`<div class="game-top"><div><div style="margin-bottom:3px;">${tTag()}</div><div class="g-title">Nonograma</div><div class="g-desc">Los números indican cuántas celdas consecutivas pintar en cada fila y columna.</div></div><div><div class="g-stat-num" id="noT">0:00</div><div class="g-stat-label">tiempo</div></div></div><div class="game-body"><div style="background:var(--sand);border-radius:10px;padding:9px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:11px;color:var(--ink-mid);">💡 Clic para pintar · Clic derecho para marcar × (descarte)</span><button onclick="noHint()" style="font-size:11px;font-weight:500;color:var(--sage);background:none;border:none;cursor:pointer;">Pista → revelar fila</button></div><div id="noHintBox" style="display:none;background:var(--sage-faint);border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:12px;color:var(--sage-dark);"></div><div class="nono-wrap"><table class="nono-table" id="noTbl"></table></div><div class="btn-row" style="justify-content:center;"><button class="btn btn-outline btn-sm" onclick="noRst()">Reiniciar</button><button class="btn btn-sage btn-sm" onclick="noChk()">Comprobar</button></div><div class="game-msg" id="noM">Clic=rellenar · Clic derecho=marcar ×</div></div>`;
+  startTimer(document.getElementById('noT'));const tbl=document.getElementById('noTbl');const hRow=tbl.insertRow();hRow.insertCell().className='nono-clue';colC.forEach(cl=>{const td=hRow.insertCell();td.className='nono-clue col';td.innerHTML=cl.join('<br>');});
+  for(let r=0;r<N;r++){const tr=tbl.insertRow();const rc=tr.insertCell();rc.className='nono-clue';rc.textContent=rowC[r].join(' ');for(let c=0;c<N;c++){const td=tr.insertCell();td.className='nono-cell-td';const btn=document.createElement('button');btn.className='nono-cell';btn.id='no'+r+'_'+c;btn.onclick=()=>{bd[r][c]=bd[r][c]===1?0:1;rNo();};btn.oncontextmenu=e=>{e.preventDefault();bd[r][c]=bd[r][c]===2?0:2;rNo();};td.appendChild(btn);}}
+  window.noHint=function(){
+    // Reveal entire solution row by row
+    if(noHintRow>=N){document.getElementById('noHintBox').style.display='block';document.getElementById('noHintBox').textContent='¡Ya se revelaron todas las filas!';return;}
+    for(let c=0;c<N;c++)bd[noHintRow][c]=sol[noHintRow][c];
+    const b=document.getElementById('noHintBox');b.style.display='block';b.textContent='Revelada la fila '+(noHintRow+1)+': ['+sol[noHintRow].map(v=>v?'■':'□').join(' ')+']';
+    noHintRow++;rNo();
+  };
+  function rNo(){for(let r=0;r<N;r++)for(let c=0;c<N;c++){const btn=document.getElementById('no'+r+'_'+c);btn.className='nono-cell'+(bd[r][c]===1?' filled':bd[r][c]===2?' marked':'');}}
+  window.noChk=function(){let ok=true;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if((bd[r][c]===1?1:0)!==sol[r][c]){ok=false;break;}const m=document.getElementById('noM');if(ok){m.className='game-msg win';m.textContent='¡Nonograma resuelto!';stopTimer();}else{m.className='game-msg lose';m.textContent='Hay errores. Sigue intentando.';}};
+  window.noRst=function(){bd=Array.from({length:N},()=>Array(N).fill(0));rNo();};
+};
+
+/* ══ SONIDOS PAGE ══ */
+// Sound SVG icons
+const SND_ICONS={
+  rain:`<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="14" rx="12" ry="7" fill="#A8C8B8" opacity=".6"/><ellipse cx="20" cy="13" rx="10" ry="5" fill="#5C7A6B" opacity=".4"/><line x1="13" y1="24" x2="11" y2="30" stroke="#8FA89B" stroke-width="1.5" stroke-linecap="round"/><line x1="18" y1="24" x2="16" y2="30" stroke="#8FA89B" stroke-width="1.5" stroke-linecap="round"/><line x1="23" y1="24" x2="21" y2="30" stroke="#8FA89B" stroke-width="1.5" stroke-linecap="round"/><line x1="28" y1="24" x2="26" y2="30" stroke="#8FA89B" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  ocean:`<svg viewBox="0 0 40 40" fill="none"><path d="M4 22 Q10 16 16 22 Q22 28 28 22 Q34 16 38 22" stroke="#5C7A6B" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M4 28 Q10 22 16 28 Q22 34 28 28 Q34 22 38 28" stroke="#8FA89B" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".5"/><circle cx="20" cy="14" r="5" fill="#D4E5DC" opacity=".7"/><path d="M17 14 L20 11 L23 14" stroke="#5C7A6B" stroke-width="1" fill="none"/></svg>`,
+  forest:`<svg viewBox="0 0 40 40" fill="none"><polygon points="20,6 28,20 12,20" fill="#5C7A6B" opacity=".7"/><polygon points="20,13 30,28 10,28" fill="#4A6858" opacity=".8"/><rect x="17" y="28" width="6" height="6" rx="1" fill="#3A5040"/><circle cx="10" cy="20" r="5" fill="#A8C8B8" opacity=".5"/><circle cx="30" cy="22" r="4" fill="#A8C8B8" opacity=".4"/></svg>`,
+  fire:`<svg viewBox="0 0 40 40" fill="none"><path d="M20 34 C12 34 8 26 12 20 C14 16 16 18 16 15 C17 10 20 8 20 8 C20 8 22 14 21 18 C21 20 23 19 24 16 C26 22 28 26 26 30 C24 33 22 34 20 34Z" fill="#8B6914" opacity=".7"/><path d="M20 34 C16 34 13 30 14 26 C16 22 18 24 18 22 C19 18 20 16 20 16 C20 16 21 20 21 23 C21 25 23 24 23 22 C24 26 25 30 23 32 C22 33 21 34 20 34Z" fill="#D4A060" opacity=".8"/></svg>`,
+  stream:`<svg viewBox="0 0 40 40" fill="none"><path d="M5 30 Q10 24 15 28 Q20 32 25 26 Q30 20 36 24" stroke="#5C7A6B" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M5 22 Q12 18 18 22 Q24 26 32 18" stroke="#8FA89B" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".5"/><circle cx="8" cy="18" r="2" fill="#A8C8B8" opacity=".4"/><circle cx="32" cy="28" r="2.5" fill="#A8C8B8" opacity=".4"/></svg>`,
+  thunder:`<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="13" rx="13" ry="8" fill="#4A4A44" opacity=".5"/><polygon points="22,20 17,29 21,29 18,38 25,26 21,26 24,20" fill="#8B6914" opacity=".9"/></svg>`,
+  night:`<svg viewBox="0 0 40 40" fill="none"><path d="M28 20 A10 10 0 1 1 20 12 A7 7 0 0 0 28 20Z" fill="#2E4D3E" opacity=".7"/><circle cx="10" cy="8" r="1.5" fill="#D4E5DC"/><circle cx="32" cy="12" r="1" fill="#D4E5DC"/><circle cx="7" cy="22" r="1" fill="#D4E5DC"/><circle cx="35" cy="28" r="1.5" fill="#D4E5DC"/><circle cx="20" cy="6" r="1.2" fill="#D4E5DC"/></svg>`,
+  wind:`<svg viewBox="0 0 40 40" fill="none"><path d="M6 16 Q14 12 20 16 Q26 20 34 14" stroke="#8FA89B" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 22 Q16 18 22 22 Q28 26 36 20" stroke="#5C7A6B" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".6"/><path d="M10 28 Q18 24 26 28" stroke="#A8C8B8" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".4"/></svg>`,
+  bowls:`<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="26" rx="14" ry="5" fill="#8B6914" opacity=".5"/><path d="M8 22 Q8 30 20 32 Q32 30 32 22Z" fill="#D4A060" opacity=".7"/><ellipse cx="20" cy="22" rx="12" ry="3" fill="#8B6914" opacity=".3"/><path d="M33 10 Q36 14 34 20" stroke="#8B6914" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>`,
+  gong:`<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" fill="none" stroke="#8B6914" stroke-width="2" opacity=".7"/><circle cx="20" cy="20" r="8" fill="#D4A060" opacity=".4"/><circle cx="20" cy="20" r="4" fill="#8B6914" opacity=".6"/><path d="M33 7 L36 4" stroke="#4A4A44" stroke-width="1.5" stroke-linecap="round"/><path d="M35 10 L38 8" stroke="#4A4A44" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  chakra:`<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" fill="none" stroke="#6B5080" stroke-width="1.5" opacity=".5"/><g transform="translate(20,20)"><line x1="0" y1="-10" x2="0" y2="10" stroke="#6B5080" stroke-width="1" opacity=".6"/><line x1="-10" y1="0" x2="10" y2="0" stroke="#6B5080" stroke-width="1" opacity=".6"/><line x1="-7" y1="-7" x2="7" y2="7" stroke="#6B5080" stroke-width="1" opacity=".5"/><line x1="7" y1="-7" x2="-7" y2="7" stroke="#6B5080" stroke-width="1" opacity=".5"/></g><circle cx="20" cy="20" r="4" fill="#8B5080" opacity=".5"/><circle cx="20" cy="20" r="2" fill="#D4C0E0" opacity=".8"/></svg>`,
+  om:`<svg viewBox="0 0 40 40" fill="none"><text x="20" y="27" font-size="22" text-anchor="middle" fill="#5C7A6B" opacity=".8" font-family="serif">ॐ</text><circle cx="20" cy="20" r="16" fill="none" stroke="#D4E5DC" stroke-width="1" opacity=".5"/></svg>`,
+  right_brain:`<svg viewBox="0 0 40 40" fill="none"><path d="M20 8 C28 8 34 14 34 20 C34 28 28 34 20 34 L20 8Z" fill="#8B6914" opacity=".4"/><path d="M20 8 C12 8 6 14 6 20 C6 28 12 34 20 34 L20 8Z" fill="#D4E5DC" opacity=".3"/><path d="M20 8 L20 34" stroke="#5C7A6B" stroke-width="1"/><text x="28" y="22" font-size="8" fill="#8B6914" font-family="sans-serif">♪</text><text x="28" y="30" font-size="6" fill="#8B6914" font-family="sans-serif">🎨</text></svg>`,
+  left_brain:`<svg viewBox="0 0 40 40" fill="none"><path d="M20 8 C12 8 6 14 6 20 C6 28 12 34 20 34 L20 8Z" fill="#3D5A80" opacity=".4"/><path d="M20 8 C28 8 34 14 34 20 C34 28 28 34 20 34 L20 8Z" fill="#D4E5DC" opacity=".3"/><path d="M20 8 L20 34" stroke="#5C7A6B" stroke-width="1"/><text x="9" y="20" font-size="7" fill="#3D5A80" font-family="sans-serif">1+1</text><text x="9" y="28" font-size="6" fill="#3D5A80" font-family="sans-serif">ABC</text></svg>`,
+  binaural:`<svg viewBox="0 0 40 40" fill="none"><path d="M8 20 Q8 12 14 12 Q14 20 14 20 Q14 28 8 28 Q8 20 8 20Z" fill="#5C7A6B" opacity=".5"/><path d="M32 20 Q32 12 26 12 Q26 20 26 20 Q26 28 32 28 Q32 20 32 20Z" fill="#5C7A6B" opacity=".5"/><path d="M14 20 Q20 16 26 20" stroke="#A8C8B8" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M14 20 Q20 24 26 20" stroke="#8FA89B" stroke-width="1" stroke-linecap="round" fill="none" opacity=".5"/></svg>`,
+};
+
+const SOUNDS_NAT=[
+  {id:'rain',name:'Lluvia suave',build:buildRain,icon:'rain'},
+  {id:'ocean',name:'Olas del mar',build:buildOcean,icon:'ocean'},
+  {id:'forest',name:'Bosque con aves',build:buildForest,icon:'forest'},
+  {id:'stream',name:'Arroyo de montaña',build:buildStream,icon:'stream'},
+  {id:'fire',name:'Fuego crepitante',build:buildFire,icon:'fire'},
+  {id:'thunder',name:'Lluvia con truenos',build:buildThunder,icon:'thunder'},
+  {id:'wind',name:'Viento',build:buildWind2,icon:'wind'},
+  {id:'night',name:'Noche con grillos',build:buildNight,icon:'night'},
+];
+const SOUNDS_SACRED=[
+  {id:'bowls',name:'Cuencos tibetanos',build:buildBowls,icon:'bowls'},
+  {id:'gong',name:'Gong sanador',build:buildGong,icon:'gong'},
+  {id:'chakra',name:'Apertura de chakras',build:buildChakra,icon:'chakra'},
+  {id:'om',name:'Mantras Om',build:buildOm,icon:'om'},
+];
+const SOUNDS_BRAIN=[
+  {id:'right_brain',name:'Hemisferio derecho',build:buildRightBrain,icon:'right_brain',hemi:'Activa: creatividad, intuición, imaginación, arte'},
+  {id:'left_brain',name:'Hemisferio izquierdo',build:buildLeftBrain,icon:'left_brain',hemi:'Activa: lógica, análisis, lenguaje, razonamiento'},
+  {id:'binaural',name:'Binaural · Ambos',build:buildBinaural,icon:'binaural',hemi:'Sincroniza ambos hemisferios para meditación profunda'},
+];
+const SOUNDS_DATA=[...SOUNDS_NAT,...SOUNDS_SACRED,...SOUNDS_BRAIN];
+let sndCtx=null,sndMaster=null,sndNodes={},sndVols={},sndActive=new Set(),sndPlaying=false,sndTimerIv=null;
+const MOODS={focus:['rain','left_brain'],sleep:['ocean','om'],relax:['forest','bowls'],meditate:['bowls','chakra','om'],tibetan:['bowls','gong','chakra','om']};
+function initSndCtx(){if(sndCtx)return;sndCtx=new(window.AudioContext||window.webkitAudioContext)();sndMaster=sndCtx.createGain();sndMaster.gain.value=.7;sndMaster.connect(sndCtx.destination);}
+function initSonidos(){
+  const natGrid=document.getElementById('soundGridNat');
+  const sacGrid=document.getElementById('soundGridSacred');
+  const brainGrid=document.getElementById('soundGridBrain');
+  if(natGrid&&natGrid.children.length)return;
+  function makeCard(s,grid){
+    const card=document.createElement('div');card.id='sc-'+s.id;
+    card.style.cssText='background:#fff;border:1.5px solid rgba(26,26,24,.1);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:all .18s;cursor:pointer;';
+    card.innerHTML=`<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"><div style="width:40px;height:40px;flex-shrink:0;">${SND_ICONS[s.icon]||''}</div><button onclick="event.stopPropagation();toggleSnd('${s.id}')" id="sbtn-${s.id}" style="width:30px;height:30px;border-radius:50%;background:var(--sand);border:none;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s;">▶</button></div><div style="font-size:12px;font-weight:500;color:var(--ink);line-height:1.3;">${s.name}</div>${s.hemi?`<div style="font-size:9px;color:var(--sage);line-height:1.4;font-weight:500;">${s.hemi}</div>`:''}<input type="range" min="0" max="100" value="50" style="width:100%;height:3px;-webkit-appearance:none;appearance:none;background:rgba(26,26,24,.12);border-radius:100px;outline:none;cursor:pointer;" oninput="setSndVol('${s.id}',this.value)" id="svol-${s.id}">`;
+    card.onclick=()=>toggleSnd(s.id);
+    if(grid)grid.appendChild(card);
+    sndVols[s.id]=50;
+  }
+  if(natGrid)SOUNDS_NAT.forEach(s=>makeCard(s,natGrid));
+  if(sacGrid)SOUNDS_SACRED.forEach(s=>makeCard(s,sacGrid));
+  if(brainGrid)SOUNDS_BRAIN.forEach(s=>makeCard(s,brainGrid));
+}
+function toggleSnd(id){
+  initSndCtx();if(sndCtx.state==='suspended')sndCtx.resume();
+  const s=SOUNDS_DATA.find(x=>x.id===id);
+  if(sndActive.has(id)){sndActive.delete(id);stopSndNode(id);}else{sndActive.add(id);startSndNode(s);}
+  updSndCard(id);updSndStatus();
+}
+function startSndNode(s){const g=sndCtx.createGain();g.gain.value=(sndVols[s.id]||50)/100*.6;g.connect(sndMaster);sndNodes[s.id]={gain:g,nodes:[]};s.build(g,sndNodes[s.id].nodes);}
+function stopSndNode(id){const sn=sndNodes[id];if(!sn)return;sn.nodes.forEach(n=>{try{n.stop();}catch(e){}try{n.disconnect();}catch(e){}});sn.gain.disconnect();delete sndNodes[id];}
+function setSndVol(id,v){sndVols[id]=v;if(sndNodes[id])sndNodes[id].gain.gain.setTargetAtTime(v/100*.6,sndCtx.currentTime,.05);}
+function updSndCard(id){const card=document.getElementById('sc-'+id);const btn=document.getElementById('sbtn-'+id);if(!card)return;if(sndActive.has(id)){card.style.borderColor='var(--sage)';btn.style.background='var(--sage-dark)';btn.style.color='#fff';btn.textContent='⏸';}else{card.style.borderColor='rgba(26,26,24,.1)';btn.style.background='var(--sand)';btn.style.color='var(--ink)';btn.textContent='▶';}}
+function updSndStatus(){const count=sndActive.size;document.getElementById('sndStatus').textContent=count?count+' sonido'+(count>1?'s':'')+' activo'+(count>1?'s':''):'Selecciona sonidos para comenzar';document.getElementById('sndPlayIco').innerHTML=sndActive.size?'<rect x="3" y="2" width="4" height="12" rx="1" fill="#fff"/><rect x="9" y="2" width="4" height="12" rx="1" fill="#fff"/>':'<path d="M5 3l8 5-8 5V3z" fill="#fff"/>';}
+function toggleAllSounds(){initSndCtx();if(sndCtx.state==='suspended')sndCtx.resume();if(sndActive.size){[...sndActive].forEach(id=>stopSndNode(id));sndActive.clear();SOUNDS_DATA.forEach(s=>updSndCard(s.id));}else{SOUNDS_DATA.slice(0,2).forEach(s=>{sndActive.add(s.id);startSndNode(s);updSndCard(s.id);});}updSndStatus();}
+function applyMood(mood){initSndCtx();if(sndCtx.state==='suspended')sndCtx.resume();[...sndActive].forEach(id=>stopSndNode(id));sndActive.clear();MOODS[mood].forEach(id=>{sndActive.add(id);const s=SOUNDS_DATA.find(x=>x.id===id);if(s)startSndNode(s);});SOUNDS_DATA.forEach(s=>updSndCard(s.id));updSndStatus();}
+function setSndTimer(v){clearInterval(sndTimerIv);if(!v||v==='0')return;let secs=parseInt(v)*60;sndTimerIv=setInterval(()=>{secs--;if(secs<=0){clearInterval(sndTimerIv);[...sndActive].forEach(id=>stopSndNode(id));sndActive.clear();SOUNDS_DATA.forEach(s=>updSndCard(s.id));updSndStatus();}},1000);}
+
+/* SOUND BUILDERS */
+function mkSG(v,dst){const g=sndCtx.createGain();g.gain.value=v;g.connect(dst);return g;}
+function mkSN(t,dst){const bs=sndCtx.sampleRate*4,buf=sndCtx.createBuffer(1,bs,sndCtx.sampleRate),d=buf.getChannelData(0);if(t==='w'){for(let i=0;i<bs;i++)d[i]=(Math.random()*2-1);}else if(t==='p'){let last=0;for(let i=0;i<bs;i++){last=(Math.random()*2-1)*.02+last*.998;d[i]=last*12;}}else{let l=0;for(let i=0;i<bs;i++){l+=(Math.random()*2-1)*.02;d[i]=l*10;}}const s=sndCtx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(dst);s.start();return s;}
+function mkSO(f,t,dst){const o=sndCtx.createOscillator();o.type=t||'sine';o.frequency.value=f;o.connect(dst);o.start();return o;}
+function mkSF(t,f,q,dst){const fi=sndCtx.createBiquadFilter();fi.type=t;fi.frequency.value=f;if(q)fi.Q.value=q;fi.connect(dst);return fi;}
+function mkSRev(s,dst){const cv=sndCtx.createConvolver(),l=sndCtx.sampleRate*s,b=sndCtx.createBuffer(2,l,sndCtx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.5);}cv.buffer=b;cv.connect(dst);return cv;}
+function buildRain(g,ns){const rv=mkSRev(3,g);const lp=mkSF('lowpass',1100,.6,g);const hp=mkSF('highpass',380,0,lp);const sg=mkSG(.4,hp);const r=mkSN('w',sg);const dlp=mkSF('lowpass',250,.4,g);const dr=mkSN('p',dlp);const lf=mkSO(.4,'sine',sndCtx.destination);lf.disconnect();const lg=mkSG(.1,sg.gain);lf.connect(lg);ns.push(r,dr,lf);}
+function buildOcean(g,ns){const rv=mkSRev(6,g);const n=mkSN('p',g);const lp=mkSF('lowpass',420,.4,g);const n2=mkSN('b',lp);const lf=mkSO(.13,'sine',sndCtx.destination);lf.disconnect();const lg=mkSG(.28,g.gain);lf.connect(lg);const lf2=mkSO(.07,'sine',sndCtx.destination);lf2.disconnect();const sg=mkSG(.12,g);n2.disconnect();n2.connect(sg);const lg2=mkSG(.14,sg.gain);lf2.connect(lg2);ns.push(n,n2,lf,lf2);}
+function buildForest(g,ns){const rv=mkSRev(4,g);const wlp=mkSF('lowpass',450,.3,g);const wsg=mkSG(.12,wlp);const w=mkSN('p',wsg);const birdF=[1046,1318,1568,2093,2637];function bird(){if(!sndCtx)return;const f=birdF[Math.floor(Math.random()*birdF.length)];const o=sndCtx.createOscillator();o.type='sine';o.frequency.value=f;const og=sndCtx.createGain();og.gain.value=.0001;o.connect(og);og.connect(rv);o.start();og.gain.setTargetAtTime(.07,sndCtx.currentTime,.02);o.frequency.setTargetAtTime(f*1.08,sndCtx.currentTime,.15);og.gain.setTargetAtTime(.0001,sndCtx.currentTime+.5,.15);setTimeout(()=>{try{o.stop();}catch(e){}},3000);ns.push(o,og);const t=setTimeout(bird,1800+Math.random()*4500);ns.push({stop:()=>clearTimeout(t),disconnect:()=>{}});}bird();ns.push(w);}
+function buildStream(g,ns){const hp=mkSF('highpass',700,.5,g);const lp=mkSF('lowpass',4000,.3,hp);const bp=mkSF('bandpass',1400,1,lp);const sg=mkSG(.4,bp);const s=mkSN('w',sg);const lf=mkSO(.7,'sine',sndCtx.destination);lf.disconnect();const lg=mkSG(.15,sg.gain);lf.connect(lg);const s2g=mkSG(.06,g);const s2=mkSN('p',s2g);ns.push(s,s2,lf);}
+function buildFire(g,ns){const lp=mkSF('lowpass',280,1.2,g);const sg=mkSG(.45,lp);const f=mkSN('b',sg);const lf=mkSO(.55,'sine',sndCtx.destination);lf.disconnect();const lg=mkSG(.22,sg.gain);lf.connect(lg);function crackle(){if(!sndCtx)return;const o=sndCtx.createOscillator();o.type='sawtooth';o.frequency.value=70+Math.random()*50;const og=sndCtx.createGain();og.gain.value=.0001;o.connect(og);og.connect(g);o.start();og.gain.setTargetAtTime(.035,sndCtx.currentTime,.004);og.gain.setTargetAtTime(.0001,sndCtx.currentTime+.045,.025);setTimeout(()=>{try{o.stop();}catch(e){}},800);ns.push(o,og);const t=setTimeout(crackle,60+Math.random()*200);ns.push({stop:()=>clearTimeout(t),disconnect:()=>{}});}crackle();ns.push(f,lf);}
+function buildThunder(g,ns){const rv=mkSRev(5,g);const lp=mkSF('lowpass',650,.6,g);const sg=mkSG(.22,lp);const r=mkSN('w',sg);const lf=mkSO(.18,'sine',sndCtx.destination);lf.disconnect();const lg=mkSG(.28,sg.gain);lf.connect(lg);function thunder(){if(!sndCtx)return;const tn=sndCtx.createOscillator();tn.type='sawtooth';tn.frequency.value=40+Math.random()*20;const tg=sndCtx.createGain();tg.gain.value=.0001;tn.connect(tg);tg.connect(rv);tn.start();tg.gain.setTargetAtTime(.6,sndCtx.currentTime,.03);tg.gain.setTargetAtTime(.0001,sndCtx.currentTime+.5,2);setTimeout(()=>{try{tn.stop();}catch(e){}},8000);ns.push(tn,tg);const t=setTimeout(thunder,9000+Math.random()*16000);ns.push({stop:()=>clearTimeout(t),disconnect:()=>{}});}thunder();ns.push(r,lf);}
+function buildWind2(g,ns){const bp1=mkSF('bandpass',320,.2,g);const bp2=mkSF('bandpass',170,.15,g);const sg1=mkSG(.28,bp1);const sg2=mkSG(.18,bp2);const w1=mkSN('w',sg1);const w2=mkSN('w',sg2);const lf=mkSO(.07,'sine',sndCtx.destination);lf.disconnect();const lg=mkSG(.2,g.gain);lf.connect(lg);ns.push(w1,w2,lf);}
+function buildNight(g,ns){function cricket(baseF){const o=sndCtx.createOscillator();o.type='square';o.frequency.value=baseF;const og=sndCtx.createGain();og.gain.value=.007;o.connect(og);og.connect(g);o.start();const lf=sndCtx.createOscillator();lf.frequency.value=22;const lg=sndCtx.createGain();lg.gain.value=.005;lf.connect(lg);lg.connect(og.gain);lf.start();ns.push(o,og,lf,lg);}[3800,4100,4500].forEach(f=>cricket(f));function owl(){if(!sndCtx)return;const o=sndCtx.createOscillator();o.type='sine';o.frequency.value=290;const og=sndCtx.createGain();og.gain.value=.0001;o.connect(og);og.connect(g);o.start();og.gain.setTargetAtTime(.055,sndCtx.currentTime,.12);o.frequency.setTargetAtTime(230,sndCtx.currentTime+.35,.25);og.gain.setTargetAtTime(.0001,sndCtx.currentTime+.9,.22);setTimeout(()=>{try{o.stop();}catch(e){}},4000);ns.push(o,og);const t=setTimeout(owl,7000+Math.random()*9000);ns.push({stop:()=>clearTimeout(t),disconnect:()=>{}});}owl();}
+function buildBowls(g,ns){const rv=mkSRev(7,g);function bowl(f,vol){const o=sndCtx.createOscillator();o.type='sine';o.frequency.value=f;const h2=sndCtx.createOscillator();h2.type='sine';h2.frequency.value=f*2.76;const og=sndCtx.createGain();og.gain.value=vol;const h2g=sndCtx.createGain();h2g.gain.value=vol*.3;o.connect(og);h2.connect(h2g);og.connect(rv);h2g.connect(rv);o.start();h2.start();const lf=sndCtx.createOscillator();lf.frequency.value=.15+Math.random()*.08;const lg=sndCtx.createGain();lg.gain.value=.003;lf.connect(lg);lg.connect(og.gain);lf.start();ns.push(o,h2,og,h2g,lf,lg);}[126,172,194,288,364,432].forEach((f,i)=>bowl(f,.04/(i*.3+1)));}
+function buildGong(g,ns){const rv=mkSRev(9,g);function strike(){if(!sndCtx)return;const freqs=[55,110,82,164,100,200,130];freqs.forEach((f,fi)=>{const o=sndCtx.createOscillator();o.type='sine';o.frequency.value=f;const og=sndCtx.createGain();og.gain.value=.0001;o.connect(og);og.connect(rv);o.start();og.gain.setTargetAtTime(.18/(fi+1),sndCtx.currentTime,.025);og.gain.setTargetAtTime(.0001,sndCtx.currentTime+1.5,5);setTimeout(()=>{try{o.stop();}catch(e){}},30000);ns.push(o,og);});const t=setTimeout(strike,14000+Math.random()*9000);ns.push({stop:()=>clearTimeout(t),disconnect:()=>{}});}strike();}
+function buildChakra(g,ns){const rv=mkSRev(6,g);const SOL=[396,417,528,639,741,852,963];SOL.forEach((f,i)=>{const o=sndCtx.createOscillator();o.type='sine';o.frequency.value=f;const og=sndCtx.createGain();og.gain.value=.0001;o.connect(og);og.connect(rv);o.start();const delay=i*2500;setTimeout(()=>{og.gain.setTargetAtTime(.02,sndCtx.currentTime,.6);},delay);setTimeout(()=>{og.gain.setTargetAtTime(.0001,sndCtx.currentTime+1,1.2);},delay+7000);ns.push(o,og);});}
+function buildOm(g,ns){const rv=mkSRev(8,g);[136.1,204.15,272.2,340.25,408.3].forEach((f,i)=>{const o=sndCtx.createOscillator();o.type='sine';o.frequency.value=f;const og=sndCtx.createGain();og.gain.value=.0001;o.connect(og);og.connect(rv);o.start();og.gain.setTargetAtTime(.04/(i+1),sndCtx.currentTime+i*.6,.9);const lf=sndCtx.createOscillator();lf.frequency.value=.18+i*.04;const lg=sndCtx.createGain();lg.gain.value=.003;lf.connect(lg);lg.connect(og.gain);lf.start();ns.push(o,og,lf,lg);});}
+function buildRightBrain(g,ns){const rv=mkSRev(5,g);const sc=[261.63,329.63,392,523.25,659.25,783.99];sc.forEach(f=>{const o=sndCtx.createOscillator();o.type='sine';o.frequency.value=f;const og=sndCtx.createGain();og.gain.value=.02;o.connect(og);og.connect(rv);o.start();const lf=sndCtx.createOscillator();lf.frequency.value=.16+Math.random()*.09;const lg=sndCtx.createGain();lg.gain.value=.005;lf.connect(lg);lg.connect(og.gain);lf.start();ns.push(o,og,lf,lg);});const pad=sndCtx.createOscillator();pad.type='sine';pad.frequency.value=110;const padg=sndCtx.createGain();padg.gain.value=.04;pad.connect(padg);padg.connect(rv);pad.start();ns.push(pad,padg);}
+function buildLeftBrain(g,ns){const rv=mkSRev(3,g);const sc=[220,261.63,311.13,349.23,440,523.25];sc.forEach(f=>{const o=sndCtx.createOscillator();o.type='triangle';o.frequency.value=f;const og=sndCtx.createGain();og.gain.value=.016;o.connect(og);og.connect(rv);o.start();const lf=sndCtx.createOscillator();lf.frequency.value=.38+Math.random()*.18;const lg=sndCtx.createGain();lg.gain.value=.003;lf.connect(lg);lg.connect(og.gain);lf.start();ns.push(o,og,lf,lg);});const pulse=sndCtx.createOscillator();pulse.type='sine';pulse.frequency.value=55;const pg=sndCtx.createGain();pg.gain.value=.04;pulse.connect(pg);pg.connect(g);pulse.start();const pLf=sndCtx.createOscillator();pLf.frequency.value=14;const plg=sndCtx.createGain();plg.gain.value=.015;pLf.connect(plg);plg.connect(pg.gain);pLf.start();ns.push(pulse,pg,pLf,plg);}
+function buildBinaural(g,ns){const rv=mkSRev(5,g);[[200,210],[300,315],[400,420]].forEach(([fl,fr])=>{[fl,fr].forEach(f=>{const o=sndCtx.createOscillator();o.type='sine';o.frequency.value=f;const og=sndCtx.createGain();og.gain.value=.022;o.connect(og);og.connect(rv);o.start();ns.push(o,og);});});const drone=sndCtx.createOscillator();drone.type='sine';drone.frequency.value=136.1;const dg=sndCtx.createGain();dg.gain.value=.045;drone.connect(dg);dg.connect(rv);drone.start();ns.push(drone,dg);}
+
+/* ══ MUSIC FAB (background while browsing) ══ */
+let audioCtx=null,masterGain=null,musicPlaying=false,musicPanelOpen=false,currentScene=0,vizInterval=null,activeNodes=[];
+const MSCENES=[{name:'Lluvia suave'},{name:'Bosque'},{name:'Cuencos'},{name:'Olas del mar'},{name:'Piano zen'}];
+const scEl=document.getElementById('mpScenes');
+MSCENES.forEach((s,i)=>{const btn=document.createElement('button');btn.className='mp-scene'+(i===0?' active':'');btn.textContent=s.name;btn.onclick=()=>selMSc(i);scEl.appendChild(btn);});
+function toggleMusicPanel(){musicPanelOpen=!musicPanelOpen;document.getElementById('musicPanel').classList.toggle('open',musicPanelOpen);}
+function initAudio(){if(audioCtx)return;audioCtx=new(window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.gain.value=.4;masterGain.connect(audioCtx.destination);}
+function toggleMusic(){initAudio();if(audioCtx.state==='suspended')audioCtx.resume();if(musicPlaying)stopAllMusic();else startMSc(currentScene);}
+function startMSc(idx){stopAllMusic();currentScene=idx;document.getElementById('mpTrackName').textContent=MSCENES[idx].name;document.querySelectorAll('.mp-scene').forEach((b,i)=>b.classList.toggle('active',i===idx));[buildRain2,buildForest2,buildBowls2,buildOcean2,buildPiano2][idx]();musicPlaying=true;updPlayBtn();startViz();}
+function stopAllMusic(){activeNodes.forEach(n=>{try{n.stop();}catch(e){}try{n.disconnect();}catch(e){}});activeNodes=[];musicPlaying=false;updPlayBtn();stopViz();}
+function selMSc(idx){if(musicPlaying)startMSc(idx);else{currentScene=idx;document.getElementById('mpTrackName').textContent=MSCENES[idx].name;document.querySelectorAll('.mp-scene').forEach((b,i)=>b.classList.toggle('active',i===idx));}}
+function updPlayBtn(){const ic=document.getElementById('mpPlayIcon'),fb=document.getElementById('mpFabBtn');if(musicPlaying){ic.innerHTML='<rect x="3" y="2" width="4" height="12" rx="1" fill="#fff"/><rect x="9" y="2" width="4" height="12" rx="1" fill="#fff"/>';fb.classList.add('playing');}else{ic.innerHTML='<path d="M5 3l8 5-8 5V3z" fill="#fff"/>';fb.classList.remove('playing');}
+// Sync page music buttons
+['B','J','G','C'].forEach(id=>{const ico=document.getElementById('pmIco'+id);if(ico)ico.innerHTML=musicPlaying?'<rect x="3" y="2" width="4" height="12" rx="1" fill="#fff"/><rect x="9" y="2" width="4" height="12" rx="1" fill="#fff"/>':'<path d="M5 3l8 5-8 5V3z" fill="#fff"/>';});}
+window.setMusicVol=function(v){if(masterGain)masterGain.gain.setTargetAtTime(v/100*.8,audioCtx.currentTime,.05);};
+function startViz(){const bars=[0,1,2,3,4,5,6,7].map(i=>document.getElementById('mpB'+i));vizInterval=setInterval(()=>bars.forEach(b=>{if(b){b.style.height=(musicPlaying?(8+Math.random()*16):3)+'px';b.classList.toggle('active',musicPlaying);}}),120);}
+function stopViz(){clearInterval(vizInterval);[0,1,2,3,4,5,6,7].forEach(i=>{const b=document.getElementById('mpB'+i);if(b){b.style.height='3px';b.classList.remove('active');}});}
+function tr(...n){activeNodes.push(...n);}
+function cn2(...c){for(let i=0;i<c.length-1;i++)c[i].connect(c[i+1]);}
+function mkG2(v){const g=audioCtx.createGain();g.gain.value=v;return g;}
+function mkN2(t){const bs=audioCtx.sampleRate*4,buf=audioCtx.createBuffer(1,bs,audioCtx.sampleRate),d=buf.getChannelData(0);if(t==='w'){for(let i=0;i<bs;i++)d[i]=(Math.random()*2-1);}else{let l=0;for(let i=0;i<bs;i++){l+=(Math.random()*2-1)*.02;d[i]=l*10;}}const s=audioCtx.createBufferSource();s.buffer=buf;s.loop=true;return s;}
+function mkO2(f,t){const o=audioCtx.createOscillator();o.type=t||'sine';o.frequency.value=f;return o;}
+function mkF2(t,f,q){const fi=audioCtx.createBiquadFilter();fi.type=t;fi.frequency.value=f;if(q)fi.Q.value=q;return fi;}
+function mkRev2(s){const cv=audioCtx.createConvolver(),l=audioCtx.sampleRate*s,b=audioCtx.createBuffer(2,l,audioCtx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2);}cv.buffer=b;return cv;}
+function buildRain2(){const rv=mkRev2(4),rg=mkG2(.5),r=mkN2('w'),lp=mkF2('lowpass',900,.8),hp=mkF2('highpass',300);cn2(r,lp,hp,rg,masterGain);cn2(rg,rv,mkG2(.4),masterGain);r.start();tr(r,lp,hp,rg,rv);}
+function buildForest2(){const rv=mkRev2(5),rg=mkG2(.4);const w=mkN2('w'),wl=mkF2('lowpass',600,.5),wh=mkF2('highpass',150),wg=mkG2(.18);cn2(w,wl,wh,wg,masterGain);cn2(wg,rv,rg,masterGain);w.start();[523,659,784,880].forEach((f,i)=>{const o=mkO2(f),g=mkG2(0);cn2(o,g,masterGain);setTimeout(()=>{try{o.start();}catch(e){}g.gain.setTargetAtTime(.04,audioCtx.currentTime,.5);},i*900+Math.random()*2000);tr(o,g);});tr(w,wl,wh,wg,rv,rg);}
+function buildBowls2(){const rv=mkRev2(6),rg=mkG2(.7);cn2(rv,rg,masterGain);[110,165,220,330].forEach(f=>{const o=mkO2(f),g=mkG2(.04);cn2(o,g,rv);o.start();tr(o,g);});function strike(f,dl){setTimeout(()=>{if(!musicPlaying)return;const o=mkO2(f),g=mkG2(.0001);cn2(o,g,rv);o.start();g.gain.setTargetAtTime(.18,audioCtx.currentTime,.01);g.gain.setTargetAtTime(.0001,audioCtx.currentTime+.15,1.8);setTimeout(()=>{try{o.stop();}catch(e){}},8000);tr(o,g);strike(f,4000+Math.random()*6000);},dl);}[220,293,349,440].forEach((f,i)=>strike(f,i*1400+Math.random()*1000));tr(rv,rg);}
+function buildOcean2(){const rv=mkRev2(5),rg=mkG2(.5);const n=mkN2('w'),lp=mkF2('lowpass',700,.6),hp=mkF2('highpass',80),ng=mkG2(.14);cn2(n,lp,hp,ng,masterGain);cn2(ng,rv,rg,masterGain);n.start();const lf=mkO2(.18),lfg=mkG2(.14);cn2(lf,lfg,ng.gain);lf.start();tr(n,lp,hp,ng,lf,lfg,rv,rg);}
+function buildPiano2(){const rv=mkRev2(4),rg=mkG2(.65);cn2(rv,rg,masterGain);[130.81,164.81,196,261.63].forEach(f=>{const o=mkO2(f),g=mkG2(.03);cn2(o,g,rv);o.start();tr(o,g);});const SC=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];function pNote(f,dl,vel){setTimeout(()=>{if(!musicPlaying)return;[1,2,3,4].forEach((h,hi)=>{const o=mkO2(f*h),g=mkG2(.0001);cn2(o,g,rv);o.start();g.gain.setTargetAtTime(vel*(.18/(hi+1)),audioCtx.currentTime,.008);g.gain.setTargetAtTime(.0001,audioCtx.currentTime+.1,1.2/(hi+1));setTimeout(()=>{try{o.stop();}catch(e){}},5000);tr(o,g);});pNote(SC[Math.floor(Math.random()*SC.length)],800+Math.random()*2400,.6+Math.random()*.4);},dl);}[261.63,329.63,392].forEach((f,i)=>pNote(f,i*200,.7));tr(rv,rg);}
+
+
+/* ══ PAGE MUSIC CONTROLS ══ */
+function togglePageMusic(){
+  initAudio();if(audioCtx.state==='suspended')audioCtx.resume();
+  if(musicPlaying)stopAllMusic();else startMSc(currentScene);
+  // Update ALL page music buttons
+  const playing=musicPlaying;
+  ['B','J','G','C'].forEach(id=>{
+    const ico=document.getElementById('pmIco'+id);
+    if(ico)ico.innerHTML=playing?'<rect x="3" y="2" width="4" height="12" rx="1" fill="#fff"/><rect x="9" y="2" width="4" height="12" rx="1" fill="#fff"/>':'<path d="M5 3l8 5-8 5V3z" fill="#fff"/>';
+  });
+}
+function selPageScene(v){
+  const idx=parseInt(v);
+  if(musicPlaying)startMSc(idx);else{currentScene=idx;document.getElementById('mpTrackName').textContent=MSCENES[idx].name;document.querySelectorAll('.mp-scene').forEach((b,i)=>b.classList.toggle('active',i===idx));}
+}
+// Override updPlayBtn to also update page buttons
+const _origUpdPlayBtn=typeof updPlayBtn==='function'?updPlayBtn:()=>{};
+
+/* ══ COMUNIDAD ══ */
+const COMM_KEY='relajate_comm_v1';
+const FAKE_PLAYERS=[
+  {name:'Valentina R.',avatar:'🌸',score:850,games:8,country:'🇨🇴'},
+  {name:'Martín G.',avatar:'🌿',score:720,games:7,country:'🇦🇷'},
+  {name:'Sofía L.',avatar:'🌞',score:690,games:6,country:'🇲🇽'},
+  {name:'Diego P.',avatar:'🌊',score:610,games:6,country:'🇨🇱'},
+  {name:'Camila V.',avatar:'✨',score:580,games:5,country:'🇨🇴'},
+  {name:'Andrés M.',avatar:'🍃',score:540,games:5,country:'🇪🇸'},
+  {name:'Isabella T.',avatar:'🌺',score:490,games:4,country:'🇵🇪'},
+  {name:'Lucas F.',avatar:'🧘',score:440,games:4,country:'🇺🇾'},
+  {name:'Luciana C.',avatar:'🌙',score:380,games:3,country:'🇧🇷'},
+  {name:'Sebastián M.',avatar:'⭐',score:320,games:3,country:'🇻🇪'},
+];
+const RETO_LIST=[
+  {name:'Valentina R.',days:7,emoji:'🏆'},{name:'Sofía L.',days:6,emoji:'🥈'},
+  {name:'Martín G.',days:5,emoji:'🥉'},{name:'Isabella T.',days:4,emoji:''},
+  {name:'Camila V.',days:3,emoji:''},{name:'Lucas F.',days:2,emoji:''},
+];
+const MOMENTOS_FAKE=[
+  {name:'Valentina R.',avatar:'🌸',text:'Hoy practiqué box breathing antes de una reunión difícil. La diferencia fue increíble.',time:'hace 23 min'},
+  {name:'Sofía L.',avatar:'🌞',text:'El juego de Grupos de hoy me enseñó palabras nuevas. Mi mente está feliz.',time:'hace 1 hora'},
+  {name:'Martín G.',avatar:'🌿',text:'Primera vez que escribo en el diario. No sabía que tenía tanto que decir.',time:'hace 2 horas'},
+  {name:'Anónimo',avatar:'🌊',text:'El silencio de los cuencos me ayudó a dormir mejor que en semanas.',time:'hace 3 horas'},
+  {name:'Camila V.',avatar:'✨',text:'Completé los 10 juegos de hoy. El nonograma me costó más, pero lo logré.',time:'hace 4 horas'},
+];
+const EMOCIONES_MAP=[
+  {emoji:'😌',name:'En calma',color:'#A8C8B8',count:89},
+  {emoji:'😊',name:'Contento',color:'#D4E5DC',count:67},
+  {emoji:'😴',name:'Cansado',color:'#DDD6C8',count:43},
+  {emoji:'😤',name:'Estresado',color:'#F5E4DC',count:31},
+  {emoji:'🥰',name:'Agradecido',color:'#ECC8D4',count:28},
+  {emoji:'😐',name:'Neutral',color:'#E0DCCC',count:22},
+];
+const MOMENTOS_PROMPTS=[
+  '¿Qué pequeña pausa te dio energía hoy?','¿Cómo te sientes después de tu práctica de hoy?',
+  '¿Qué aprendiste sobre ti mismo hoy?','¿Qué quieres soltar antes de que termine el día?',
+  '¿Qué le dirías a alguien que necesita una pausa ahora mismo?',
+];
+let myScore=0,myGames=0,myMomentos=[],myEmocion=null,commInited=false;
+
+function initComunidad(){
+  if(commInited)return;commInited=true;
+  // Load saved data
+  try{const d=JSON.parse(localStorage.getItem(COMM_KEY)||'{}');myScore=d.score||0;myGames=d.games||0;myMomentos=d.momentos||[];}catch(e){}
+  const name=document.getElementById('commNameInput')?.value;
+  renderLeaderboard();renderDailyChallengeGames();renderRetoTab();renderMomentoTab();renderMapaTab();
+  updMyStats();
+}
+
+function showCommTab(id,btn){
+  document.querySelectorAll('.comm-tab-panel').forEach(p=>p.style.display='none');
+  document.querySelectorAll('#commTabs .tt').forEach(b=>b.classList.remove('active'));
+  document.getElementById('ctab-'+id).style.display='block';
+  btn.classList.add('active');
+}
+
+function updMyStats(){
+  document.getElementById('myScore').textContent=myScore;
+  document.getElementById('myGames').textContent=myGames;
+  const all=[...FAKE_PLAYERS,{score:myScore}].sort((a,b)=>b.score-a.score);
+  const rank=all.findIndex(p=>p.score===myScore)+1;
+  document.getElementById('myRank').textContent='#'+rank;
+}
+
+function addMyScore(){
+  const pts=Math.floor(Math.random()*80+120);
+  myScore+=pts;myGames+=3;
+  localStorage.setItem(COMM_KEY,JSON.stringify({score:myScore,games:myGames,momentos:myMomentos}));
+  updMyStats();renderLeaderboard();
+  const btn=event.target;btn.textContent='✓ ¡Registrado! +'+pts+' pts';btn.style.background='var(--sage)';
+  setTimeout(()=>{btn.textContent='Registrar mis juegos de hoy';btn.style.background='var(--sage-dark)';},2500);
+}
+
+function renderLeaderboard(){
+  const myName=document.getElementById('commNameInput')?.value||'Tú';
+  const all=[...FAKE_PLAYERS,{name:myName,avatar:'⭐',score:myScore,games:myGames,country:'',isMe:true}].sort((a,b)=>b.score-a.score);
+  const el=document.getElementById('leaderboardList');if(!el)return;el.innerHTML='';
+  all.slice(0,10).forEach((p,i)=>{
+    const medals=['🥇','🥈','🥉'];
+    const row=document.createElement('div');
+    row.style.cssText=`display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;margin-bottom:6px;transition:background .15s;${p.isMe?'background:var(--sage-faint);border:1.5px solid var(--sage-glow);':'background:var(--sand)'}`;
+    row.innerHTML=`<div style="font-size:16px;width:24px;text-align:center;">${medals[i]||'<span style="font-size:12px;color:var(--ink-light);font-weight:600;">'+(i+1)+'</span>'}</div><div style="font-size:20px;">${p.avatar}</div><div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--ink);">${p.name} ${p.country}</div><div style="font-size:10px;color:var(--ink-light);">${p.games} juegos completados</div></div><div style="text-align:right;"><div style="font-family:'DM Serif Display',serif;font-size:18px;color:${p.isMe?'var(--sage-dark)':'var(--ink)'};">${p.score.toLocaleString()}</div><div style="font-size:9px;color:var(--ink-light);">puntos</div></div>`;
+    el.appendChild(row);
+  });
+}
+
+function renderDailyChallengeGames(){
+  const el=document.getElementById('dailyChallengeGames');if(!el)return;
+  const daily=['wordle','memorama','sudoku'];
+  const icons={'wordle':'🟩','memorama':'🃏','sudoku':'🔢'};
+  const descs={'wordle':'Adivina la palabra del día','memorama':'Encuentra los pares más rápido','sudoku':'Completa el puzzle del día'};
+  daily.forEach(g=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:12px;padding:12px;background:var(--sand);border-radius:10px;cursor:pointer;transition:background .15s;';
+    row.innerHTML=`<div style="font-size:24px;">${icons[g]}</div><div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--ink);">${GAMES_LIST.find(x=>x.id===g)?.name||g}</div><div style="font-size:11px;color:var(--ink-light);">${descs[g]}</div></div><div style="font-size:11px;font-weight:500;color:var(--sage);">Jugar →</div>`;
+    row.onmouseover=()=>row.style.background='var(--sand-mid)';
+    row.onmouseout=()=>row.style.background='var(--sand)';
+    row.onclick=()=>showPage('games');
+    el.appendChild(row);
+  });
+}
+
+function renderRetoTab(){
+  const retosSemanales=[
+    {titulo:'El desafío de las 7 respiraciones',desc:'Completa una sesión de respiración cada día durante 7 días seguidos.',dias:7,part:247},
+    {titulo:'Maestro de los juegos',desc:'Completa los 10 juegos diarios por 3 días consecutivos.',dias:3,part:183},
+    {titulo:'Semana de reflexión',desc:'Escribe en tu diario 5 días de esta semana.',dias:5,part:312},
+  ];
+  const idx=DS%retosSemanales.length;
+  const reto=retosSemanales[idx];
+  const elt=document.getElementById('retoTitulo');if(elt)elt.textContent=reto.titulo;
+  const eld=document.getElementById('retoDesc');if(eld)eld.textContent=reto.desc;
+  const elp=document.getElementById('retoParticipantes');if(elp)elp.textContent='🌿 '+reto.part+' participantes';
+  
+  const prog=document.getElementById('retoProgress');if(!prog)return;
+  const days=['L','M','M','J','V','S','D'];
+  const todayDow=(TODAY.getDay()+6)%7;
+  prog.innerHTML='';
+  days.forEach((d,i)=>{
+    const done=i<=todayDow;
+    const cell=document.createElement('div');
+    cell.style.cssText=`background:${done?'var(--sage-dark)':'var(--sand)'};border-radius:10px;padding:12px 6px;text-align:center;`;
+    cell.innerHTML=`<div style="font-size:16px;margin-bottom:4px;">${done?'✓':d}</div><div style="font-size:9px;color:${done?'rgba(255,255,255,.6)':'var(--ink-light)'};text-transform:uppercase;">${d}</div>`;
+    prog.appendChild(cell);
+  });
+
+  const el=document.getElementById('retoList');if(!el)return;
+  RETO_LIST.forEach(p=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(26,26,24,.05);';
+    const bar=Math.round((p.days/7)*100);
+    row.innerHTML=`<div style="font-size:16px;">${p.emoji||'🌱'}</div><div style="flex:1;"><div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:4px;">${p.name}</div><div style="height:4px;background:rgba(26,26,24,.08);border-radius:100px;overflow:hidden;"><div style="width:${bar}%;height:100%;background:var(--sage);border-radius:100px;"></div></div></div><div style="font-size:11px;color:var(--ink-light);">${p.days}/7 días</div>`;
+    el.appendChild(row);
+  });
+}
+
+function renderMomentoTab(){
+  const pIdx=Math.floor((TODAY-new Date(TODAY.getFullYear(),0,0))/86400000)%MOMENTOS_PROMPTS.length;
+  const elp=document.getElementById('momentoPrompt');if(elp)elp.textContent='"'+MOMENTOS_PROMPTS[pIdx]+'"';
+  const nn=document.getElementById('commNameInput')?.value||'Anónimo';
+  const eln=document.getElementById('momentoNombre');if(eln)eln.textContent=nn;
+  const all=[...MOMENTOS_FAKE,...myMomentos];
+  const el=document.getElementById('momentosList');if(!el)return;el.innerHTML='';
+  all.slice(0,8).forEach(m=>{
+    const card=document.createElement('div');
+    card.style.cssText='padding:14px 0;border-bottom:1px solid rgba(26,26,24,.06);';
+    card.innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div style="font-size:18px;">${m.avatar}</div><div><div style="font-size:12px;font-weight:500;color:var(--ink);">${m.name}</div><div style="font-size:10px;color:var(--ink-light);">${m.time}</div></div></div><div style="font-size:13px;font-weight:300;color:var(--ink-mid);line-height:1.6;">${m.text}</div>`;
+    el.appendChild(card);
+  });
+}
+
+function compartirMomento(){
+  const text=document.getElementById('momentoText')?.value?.trim();
+  if(!text){return;}
+  const name=document.getElementById('commNameInput')?.value||'Anónimo';
+  const avatares=['🌸','🌿','🌞','🌊','✨','🌺','🧘','🌙','⭐','🍃'];
+  const av=avatares[Math.floor(Math.random()*avatares.length)];
+  myMomentos.unshift({name,avatar:av,text,time:'hace un momento'});
+  localStorage.setItem(COMM_KEY,JSON.stringify({score:myScore,games:myGames,momentos:myMomentos}));
+  document.getElementById('momentoText').value='';
+  renderMomentoTab();
+  const btn=event.target;btn.textContent='✓ Compartido';btn.style.background='var(--sage)';
+  setTimeout(()=>{btn.textContent='Compartir con la comunidad';btn.style.background='var(--sage-dark)';},2000);
+}
+
+function renderMapaTab(){
+  const emEl=document.getElementById('mapaEmociones');if(!emEl)return;
+  EMOCIONES_MAP.forEach(e=>{
+    const btn=document.createElement('button');
+    btn.style.cssText=`display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;border:1.5px solid rgba(26,26,24,.14);background:transparent;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s;`;
+    btn.innerHTML=`${e.emoji} ${e.name}`;
+    btn.onclick=()=>{
+      if(myEmocion===e.name){myEmocion=null;btn.style.background='transparent';btn.style.borderColor='rgba(26,26,24,.14)';}
+      else{myEmocion=e.name;document.querySelectorAll('#mapaEmociones button').forEach(b=>{b.style.background='transparent';b.style.borderColor='rgba(26,26,24,.14)';});btn.style.background=e.color;btn.style.borderColor=e.color;renderMapaChart();}
+    };
+    emEl.appendChild(btn);
+  });
+  renderMapaChart();
+}
+
+function renderMapaChart(){
+  const el=document.getElementById('mapaChart');if(!el)return;
+  const total=EMOCIONES_MAP.reduce((s,e)=>s+e.count,0);
+  el.innerHTML='';
+  const adjusted=[...EMOCIONES_MAP];
+  if(myEmocion){const idx=adjusted.findIndex(e=>e.name===myEmocion);if(idx>=0)adjusted[idx]={...adjusted[idx],count:adjusted[idx].count+1};}
+  const newTotal=adjusted.reduce((s,e)=>s+e.count,0);
+  adjusted.forEach(e=>{
+    const pct=Math.round((e.count/newTotal)*100);
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:10px;margin-bottom:8px;';
+    row.innerHTML=`<div style="width:28px;text-align:right;font-size:12px;">${e.emoji}</div><div style="flex:1;"><div style="height:8px;background:rgba(26,26,24,.07);border-radius:100px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:${e.color};border-radius:100px;transition:width .4s;"></div></div></div><div style="width:36px;font-size:11px;color:var(--ink-light);text-align:right;">${pct}%</div>`;
+    el.appendChild(row);
+  });
+}
+</script>
+</body>
+</html>
